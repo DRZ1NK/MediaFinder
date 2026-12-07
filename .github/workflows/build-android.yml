@@ -12,17 +12,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: '26.1.10909125'
+          cmake-version: '3.22.1'
+          build-tools-version: '34.0.0'
+          sdk-version: '34'
+
       - name: Set up Host Qt (Linux)
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.6.1'
+          version: '6.7.2'
           host: 'linux'
           target: 'desktop'
 
       - name: Set up Target Qt (Android)
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.6.1'
+          version: '6.7.2'
           host: 'linux'
           target: 'android'
           arch: 'android_arm64_v8a'

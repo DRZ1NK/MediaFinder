@@ -33,5 +33,6 @@
     - `config.cpp`: Added `#if defined(Q_OS_ANDROID)` guard to `sodiumReady()` returning `false`, and updated `save()` & `setPassword()` to fall back to unencrypted plain JSON (`MODE_PLAIN`) when libsodium is unavailable.
     - `mediaviewer.cpp`: Added Android-specific media downloading to `QStandardPaths::DownloadLocation`.
     - `mediafinder.h` & `mediafinder.cpp`: Guarded MPRIS player includes and calls with `#if !defined(Q_OS_ANDROID)`.
-  - Build & Validation: Successfully compiled and verified the project (`build/mediafinder`).
+    - **CI & GitHub Actions:** Configured and fixed `.github/workflows/build-android.yml` by explicitly setting up Android NDK (r26b), SDK (API 34), build-tools, JDK 17, and Qt 6.7.2.
+  - Build & Validation: Successfully compiled and verified the project (`build/mediafinder`) and verified Android CI workflow configuration.
 - Status: All tasks, terminal styling, smoothing/motion blur, and Android porting support completed successfully.
