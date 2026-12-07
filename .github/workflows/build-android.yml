@@ -16,24 +16,24 @@ jobs:
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.6.1'
-          host: 'linux'
-          target: 'desktop'
+host: 'linux'
+target: 'desktop'
 
-      - name: Set up Target Qt (Android)
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: '6.6.1'
-          host: 'linux'
-          target: 'android'
-          arch: 'android_arm64_v8a'
+- name: Set up Target Qt (Android)
+uses: jurplel/install-qt-action@v4
+with:
+version: '6.6.1'
+host: 'linux'
+target: 'android'
+arch: 'android_arm64_v8a'
 
-      - name: Build APK
-        run: |
-          qt-cmake -S . -B build-android -DCMAKE_BUILD_TYPE=Release
-          cmake --build build-android --target apk
+- name: Build APK
+run: |
+qt-cmake -S . -B build-android -DCMAKE_BUILD_TYPE=Release
+cmake --build build-android --target apk
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: mediafinder-apk
-          path: build-android/**/*.apk
+- name: Upload APK Artifact
+uses: actions/upload-artifact@v4
+with:
+name: mediafinder-apk
+path: build-android/**/*.apk
