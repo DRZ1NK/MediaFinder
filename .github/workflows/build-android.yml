@@ -12,10 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Qt
-        uses: jurplel/install-qt-action@v3
+      - name: Set up Host Qt (Linux)
+        uses: jurplel/install-qt-action@v4
         with:
           version: '6.6.1'
+          host: 'linux'
+          target: 'desktop'
+
+      - name: Set up Target Qt (Android)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.6.1'
+          host: 'linux'
           target: 'android'
           arch: 'android_arm64_v8a'
 
