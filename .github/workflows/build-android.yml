@@ -1,39 +1,39 @@
 name: Build Android APK
 
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+push:
+branches: [ main, master ]
+pull_request:
+branches: [ main, master ]
 
 jobs:
-  build-android:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+build-android:
+runs-on: ubuntu-latest
+steps:
+  - uses: actions/checkout@v4
 
-      - name: Set up Host Qt (Linux)
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: '6.6.1'
-host: 'linux'
-target: 'desktop'
+  - name: Set up Host Qt (Linux)
+    uses: jurplel/install-qt-action@v4
+    with:
+      version: "6.6.1"
+      host: "linux"
+      target: "desktop"
 
-- name: Set up Target Qt (Android)
-uses: jurplel/install-qt-action@v4
-with:
-version: '6.6.1'
-host: 'linux'
-target: 'android'
-arch: 'android_arm64_v8a'
+  - name: Set up Target Qt (Android)
+    uses: jurplel/install-qt-action@v4
+    with:
+      version: "6.6.1"
+      host: "linux"
+      target: "android"
+      arch: "android_arm64_v8a"
 
-- name: Build APK
-run: |
-qt-cmake -S . -B build-android -DCMAKE_BUILD_TYPE=Release
-cmake --build build-android --target apk
+  - name: Build APK
+    run: |
+      qt-cmake -S . -B build-android -DCMAKE_BUILD_TYPE=Release
+      cmake --build build-android --target apk
 
-- name: Upload APK Artifact
-uses: actions/upload-artifact@v4
-with:
-name: mediafinder-apk
-path: build-android/**/*.apk
+  - name: Upload APK Artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: mediafinder-apk
+      path: build-android/**/*.apk
