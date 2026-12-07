@@ -1,0 +1,787 @@
+2026-12-07 17:57:05,713 - aqt.main - INFO - installer 139666134559680 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 17:57:05,713 - aqt.main - WARNING - installer 139666134559680 You are installing the android version of Qt, which requires that the desktop version of Qt is also installed. You can install it with the following command:
+          `aqt install-qt linux desktop 6.7.2 linux_gcc_64`
+2026-12-07 17:57:05,714 - aqt.helper - DEBUG - helper 139666134559680 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-12-07 17:57:06,327 - aqt.helper - DEBUG - helper 140356369886144 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 17:57:06,327 - aqt.helper - DEBUG - helper 140691588475840 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 17:57:06,329 - aqt.helper - DEBUG - helper 139886332652480 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 17:57:06,331 - aqt.helper - DEBUG - helper 140040102779840 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 17:57:06,417 - aqt.helper - INFO - helper 140356369886144 Downloading qtbase...
+2026-12-07 17:57:06,417 - aqt.installer - DEBUG - installer 140356369886144 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,419 - aqt.helper - INFO - helper 140691588475840 Downloading qtsvg...
+2026-12-07 17:57:06,420 - aqt.installer - DEBUG - installer 140691588475840 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,425 - aqt.helper - INFO - helper 139886332652480 Downloading qtdeclarative...
+2026-12-07 17:57:06,425 - aqt.installer - DEBUG - installer 139886332652480 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,427 - aqt.helper - INFO - helper 140040102779840 Downloading qttools...
+2026-12-07 17:57:06,427 - aqt.installer - DEBUG - installer 140040102779840 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,504 - aqt.helper - DEBUG - helper 140691588475840 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,504 - aqt.helper - INFO - helper 140691588475840 Redirected: mirror.accum.se
+2026-12-07 17:57:06,510 - aqt.helper - DEBUG - helper 140356369886144 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,510 - aqt.helper - INFO - helper 140356369886144 Redirected: mirror.accum.se
+2026-12-07 17:57:06,516 - aqt.helper - DEBUG - helper 139886332652480 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,516 - aqt.helper - INFO - helper 139886332652480 Redirected: mirror.accum.se
+2026-12-07 17:57:06,517 - aqt.helper - DEBUG - helper 140040102779840 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:06,517 - aqt.helper - INFO - helper 140040102779840 Redirected: mirror.accum.se
+2026-12-07 17:57:07,283 - aqt.installer - INFO - installer 140691588475840 Finished installation of qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.95691372
+2026-12-07 17:57:07,295 - aqt.helper - DEBUG - helper 140691588475840 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 17:57:07,374 - aqt.helper - INFO - helper 140691588475840 Downloading qttranslations...
+2026-12-07 17:57:07,374 - aqt.installer - DEBUG - installer 140691588475840 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:08,515 - aqt.helper - DEBUG - helper 140691588475840 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_672_arm64_v8a/qt.qt6.672.android_arm64_v8a/6.7.2-0-202406110334qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 17:57:08,515 - aqt.helper - INFO - helper 140691588475840 Redirected: mirror.accum.se
+2026-12-07 17:57:08,720 - aqt.installer - INFO - installer 140040102779840 Finished installation of qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 2.39006424
+2026-12-07 17:57:08,891 - aqt.installer - INFO - installer 140691588475840 Finished installation of qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.59790211
+2026-12-07 17:57:10,823 - aqt.installer - INFO - installer 139886332652480 Finished installation of qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 4.49569015
+2026-12-07 17:57:10,929 - aqt.installer - INFO - installer 140356369886144 Finished installation of qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 4.60355864
+2026-12-07 17:57:11,014 - aqt.updater - INFO - updater 139666134559680 Patching /home/olle/Documents/Scripts/Mediafinder/6.7.2/android_arm64_v8a/bin/qmake
+2026-12-07 17:57:11,014 - aqt.updater - INFO - updater 139666134559680 Patching /home/olle/Documents/Scripts/Mediafinder/6.7.2/android_arm64_v8a/bin/qtpaths
+2026-12-07 17:57:11,015 - aqt.updater - INFO - updater 139666134559680 Patching /home/olle/Documents/Scripts/Mediafinder/6.7.2/android_arm64_v8a/bin/qmake6
+2026-12-07 17:57:11,015 - aqt.updater - INFO - updater 139666134559680 Patching /home/olle/Documents/Scripts/Mediafinder/6.7.2/android_arm64_v8a/bin/qtpaths6
+2026-12-07 17:57:11,016 - aqt.updater - INFO - updater 139666134559680 Patching /home/olle/Documents/Scripts/Mediafinder/6.7.2/android_arm64_v8a/bin/target_qt.conf
+2026-12-07 17:57:11,017 - aqt.main - INFO - installer 139666134559680 Finished installation
+2026-12-07 17:57:11,017 - aqt.main - INFO - installer 139666134559680 Time elapsed: 5.30384737 second
+2026-12-07 18:00:03,037 - aqt.main - INFO - installer 139949805198272 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 18:00:03,037 - aqt.helper - DEBUG - helper 139949805198272 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_662_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:00:03,129 - aqt.helper - DEBUG - helper 139949805198272 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_662_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:00:03,208 - aqt.helper - DEBUG - helper 139949805198272 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_662_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:00:03,293 - aqt.helper - DEBUG - helper 139949805198272 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_662_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:00:03,378 - aqt.helper - DEBUG - helper 139949805198272 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_662_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:00:03,457 - aqt.archives - WARNING - archives 139949805198272 Failed to download checksum for the file 'online/qtsdkrepository/linux_x64/desktop/qt6_662_arm64_v8a/Updates.xml'. This may happen on unofficial mirrors.
+2026-12-07 18:00:03,542 - aqt.main - ERROR - installer 139949805198272 Failed to locate XML data for Qt version '6.6.2'.
+==============================Suggested follow-up:==============================
+* Please use 'aqt list-qt linux desktop' to show versions available.
+2026-12-07 18:00:08,300 - aqt.main - INFO - installer 140336080096192 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 18:00:08,300 - aqt.main - WARNING - installer 140336080096192 You are installing the android version of Qt, which requires that the desktop version of Qt is also installed. You can install it with the following command:
+          `aqt install-qt linux desktop 6.7.3 linux_gcc_64`
+2026-12-07 18:00:08,300 - aqt.helper - DEBUG - helper 140336080096192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:00:08,917 - aqt.helper - DEBUG - helper 139975980534720 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:00:08,917 - aqt.helper - DEBUG - helper 139845367425984 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:00:08,920 - aqt.helper - DEBUG - helper 140533826309056 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:00:08,924 - aqt.helper - DEBUG - helper 140136283622336 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:00:09,008 - aqt.helper - INFO - helper 139975980534720 Downloading qtbase...
+2026-12-07 18:00:09,008 - aqt.installer - DEBUG - installer 139975980534720 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,014 - aqt.helper - INFO - helper 139845367425984 Downloading qtsvg...
+2026-12-07 18:00:09,014 - aqt.installer - DEBUG - installer 139845367425984 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,019 - aqt.helper - INFO - helper 140533826309056 Downloading qtdeclarative...
+2026-12-07 18:00:09,019 - aqt.installer - DEBUG - installer 140533826309056 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,020 - aqt.helper - INFO - helper 140136283622336 Downloading qttools...
+2026-12-07 18:00:09,021 - aqt.installer - DEBUG - installer 140136283622336 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,092 - aqt.helper - DEBUG - helper 139975980534720 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,092 - aqt.helper - INFO - helper 139975980534720 Redirected: mirror.accum.se
+2026-12-07 18:00:09,108 - aqt.helper - DEBUG - helper 140533826309056 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,108 - aqt.helper - INFO - helper 140533826309056 Redirected: mirror.accum.se
+2026-12-07 18:00:09,110 - aqt.helper - DEBUG - helper 139845367425984 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,110 - aqt.helper - INFO - helper 139845367425984 Redirected: mirror.accum.se
+2026-12-07 18:00:09,118 - aqt.helper - DEBUG - helper 140136283622336 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,118 - aqt.helper - INFO - helper 140136283622336 Redirected: mirror.accum.se
+2026-12-07 18:00:09,417 - aqt.installer - INFO - installer 139845367425984 Finished installation of qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.50206661
+2026-12-07 18:00:09,428 - aqt.helper - DEBUG - helper 139845367425984 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:00:09,521 - aqt.helper - INFO - helper 139845367425984 Downloading qttranslations...
+2026-12-07 18:00:09,521 - aqt.installer - DEBUG - installer 139845367425984 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,796 - aqt.installer - INFO - installer 140136283622336 Finished installation of qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.87382984
+2026-12-07 18:00:09,976 - aqt.helper - DEBUG - helper 139845367425984 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:00:09,976 - aqt.helper - INFO - helper 139845367425984 Redirected: mirror.accum.se
+2026-12-07 18:00:10,471 - aqt.installer - INFO - installer 139845367425984 Finished installation of qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.04418174
+2026-12-07 18:00:11,893 - aqt.installer - INFO - installer 139975980534720 Finished installation of qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 2.97798914
+2026-12-07 18:00:12,979 - aqt.installer - INFO - installer 140533826309056 Finished installation of qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 4.06087848
+2026-12-07 18:00:13,060 - aqt.updater - INFO - updater 140336080096192 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake
+2026-12-07 18:00:13,060 - aqt.updater - INFO - updater 140336080096192 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths
+2026-12-07 18:00:13,061 - aqt.updater - INFO - updater 140336080096192 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake6
+2026-12-07 18:00:13,061 - aqt.updater - INFO - updater 140336080096192 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths6
+2026-12-07 18:00:13,062 - aqt.updater - INFO - updater 140336080096192 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/target_qt.conf
+2026-12-07 18:00:13,063 - aqt.main - INFO - installer 140336080096192 Finished installation
+2026-12-07 18:00:13,063 - aqt.main - INFO - installer 140336080096192 Time elapsed: 4.76328801 second
+2026-12-07 18:03:35,113 - aqt.main - INFO - installer 140117818665920 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 18:03:35,113 - aqt.main - WARNING - installer 140117818665920 You are installing the android version of Qt, which requires that the desktop version of Qt is also installed. You can install it with the following command:
+          `aqt install-qt linux desktop 6.7.3 linux_gcc_64`
+2026-12-07 18:03:35,113 - aqt.helper - DEBUG - helper 140117818665920 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:03:35,714 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qt3d.android_arm64_v8a/6.7.3-0-202409200836qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:35,716 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtdatavis3d.android_arm64_v8a/6.7.3-0-202409200836qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:35,718 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qthttpserver.android_arm64_v8a/6.7.3-0-202409200836qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:35,719 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlottie.android_arm64_v8a/6.7.3-0-202409200836qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:35,803 - aqt.helper - INFO - helper 140269132602304 Downloading qtdatavis3d...
+2026-12-07 18:03:35,803 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtdatavis3d.android_arm64_v8a/6.7.3-0-202409200836qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,813 - aqt.helper - INFO - helper 140676720376768 Downloading qtlottie...
+2026-12-07 18:03:35,813 - aqt.helper - INFO - helper 140651372231616 Downloading qt3d...
+2026-12-07 18:03:35,813 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qt3d.android_arm64_v8a/6.7.3-0-202409200836qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,813 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlottie.android_arm64_v8a/6.7.3-0-202409200836qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,821 - aqt.helper - INFO - helper 139964636425152 Downloading qthttpserver...
+2026-12-07 18:03:35,821 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qthttpserver.android_arm64_v8a/6.7.3-0-202409200836qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,885 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtdatavis3d.android_arm64_v8a/6.7.3-0-202409200836qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,885 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:35,896 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qt3d.android_arm64_v8a/6.7.3-0-202409200836qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,896 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:35,897 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlottie.android_arm64_v8a/6.7.3-0-202409200836qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,897 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:35,911 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qthttpserver.android_arm64_v8a/6.7.3-0-202409200836qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:35,911 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:36,071 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.35405513
+2026-12-07 18:03:36,085 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:36,101 - aqt.installer - INFO - installer 139964636425152 Finished installation of qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.38455680
+2026-12-07 18:03:36,114 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtimageformats.android_arm64_v8a/6.7.3-0-202409200836qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:36,174 - aqt.helper - INFO - helper 140676720376768 Downloading qtmultimedia...
+2026-12-07 18:03:36,174 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,202 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.48771817
+2026-12-07 18:03:36,204 - aqt.helper - INFO - helper 139964636425152 Downloading qtimageformats...
+2026-12-07 18:03:36,204 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtimageformats.android_arm64_v8a/6.7.3-0-202409200836qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,212 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgraphs.android_arm64_v8a/6.7.3-0-202409200836qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:36,262 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,262 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:36,285 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtimageformats.android_arm64_v8a/6.7.3-0-202409200836qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,285 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:36,298 - aqt.helper - INFO - helper 140269132602304 Downloading qtgraphs...
+2026-12-07 18:03:36,299 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgraphs.android_arm64_v8a/6.7.3-0-202409200836qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,385 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgraphs.android_arm64_v8a/6.7.3-0-202409200836qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,385 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:36,497 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.38457694
+2026-12-07 18:03:36,508 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlocation.android_arm64_v8a/6.7.3-0-202409200836qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:36,594 - aqt.helper - INFO - helper 139964636425152 Downloading qtlocation...
+2026-12-07 18:03:36,594 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlocation.android_arm64_v8a/6.7.3-0-202409200836qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:36,715 - aqt.installer - INFO - installer 140651372231616 Finished installation of qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.00262138
+2026-12-07 18:03:36,728 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtcharts.android_arm64_v8a/6.7.3-0-202409200836qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:36,951 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.74062192
+2026-12-07 18:03:36,962 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgrpc.android_arm64_v8a/6.7.3-0-202409200836qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:37,043 - aqt.helper - INFO - helper 140269132602304 Downloading qtgrpc...
+2026-12-07 18:03:37,043 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgrpc.android_arm64_v8a/6.7.3-0-202409200836qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,124 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgrpc.android_arm64_v8a/6.7.3-0-202409200836qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,124 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:37,443 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.48256255
+2026-12-07 18:03:37,454 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpdf.android_arm64_v8a/6.7.3-202409200836qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:37,483 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.39899502
+2026-12-07 18:03:37,493 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtnetworkauth.android_arm64_v8a/6.7.3-0-202409200836qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:37,536 - aqt.helper - INFO - helper 140269132602304 Downloading qtpdf...
+2026-12-07 18:03:37,536 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpdf.android_arm64_v8a/6.7.3-202409200836qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,606 - aqt.helper - INFO - helper 140676720376768 Downloading qtnetworkauth...
+2026-12-07 18:03:37,606 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtnetworkauth.android_arm64_v8a/6.7.3-0-202409200836qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,642 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpdf.android_arm64_v8a/6.7.3-202409200836qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,642 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:37,687 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtnetworkauth.android_arm64_v8a/6.7.3-0-202409200836qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,688 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:37,699 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlocation.android_arm64_v8a/6.7.3-0-202409200836qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,700 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:37,827 - aqt.helper - INFO - helper 140651372231616 Downloading qtcharts...
+2026-12-07 18:03:37,827 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtcharts.android_arm64_v8a/6.7.3-0-202409200836qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,832 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.34067585
+2026-12-07 18:03:37,845 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtremoteobjects.android_arm64_v8a/6.7.3-0-202409200836qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:37,915 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtcharts.android_arm64_v8a/6.7.3-0-202409200836qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,916 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:37,932 - aqt.helper - INFO - helper 140676720376768 Downloading qtremoteobjects...
+2026-12-07 18:03:37,932 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtremoteobjects.android_arm64_v8a/6.7.3-0-202409200836qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:37,979 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.47186337
+2026-12-07 18:03:37,990 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialbus.android_arm64_v8a/6.7.3-0-202409200836qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,018 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtremoteobjects.android_arm64_v8a/6.7.3-0-202409200836qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,018 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:38,047 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.59388012
+2026-12-07 18:03:38,058 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpositioning.android_arm64_v8a/6.7.3-0-202409200836qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,076 - aqt.helper - INFO - helper 139964636425152 Downloading qtserialbus...
+2026-12-07 18:03:38,076 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialbus.android_arm64_v8a/6.7.3-0-202409200836qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,140 - aqt.helper - INFO - helper 140269132602304 Downloading qtpositioning...
+2026-12-07 18:03:38,140 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpositioning.android_arm64_v8a/6.7.3-0-202409200836qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,168 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialbus.android_arm64_v8a/6.7.3-0-202409200836qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,168 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:38,226 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpositioning.android_arm64_v8a/6.7.3-0-202409200836qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,227 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:38,303 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.45898563
+2026-12-07 18:03:38,317 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtscxml.android_arm64_v8a/6.7.3-0-202409200836qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,399 - aqt.helper - INFO - helper 140676720376768 Downloading qtscxml...
+2026-12-07 18:03:38,399 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtscxml.android_arm64_v8a/6.7.3-0-202409200836qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,420 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.43146547
+2026-12-07 18:03:38,432 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialport.android_arm64_v8a/6.7.3-0-202409200836qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,439 - aqt.installer - INFO - installer 140651372231616 Finished installation of qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.71217281
+2026-12-07 18:03:38,449 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtconnectivity.android_arm64_v8a/6.7.3-0-202409200836qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,485 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtscxml.android_arm64_v8a/6.7.3-0-202409200836qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,485 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:38,518 - aqt.helper - INFO - helper 139964636425152 Downloading qtserialport...
+2026-12-07 18:03:38,518 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialport.android_arm64_v8a/6.7.3-0-202409200836qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,530 - aqt.helper - INFO - helper 140651372231616 Downloading qtconnectivity...
+2026-12-07 18:03:38,530 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtconnectivity.android_arm64_v8a/6.7.3-0-202409200836qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,587 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.53000010
+2026-12-07 18:03:38,597 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialport.android_arm64_v8a/6.7.3-0-202409200836qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,597 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtquick3dphysics.android_arm64_v8a/6.7.3-0-202409200836qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,597 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:38,610 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtconnectivity.android_arm64_v8a/6.7.3-0-202409200836qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,610 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:38,686 - aqt.helper - INFO - helper 140269132602304 Downloading qtquick3dphysics...
+2026-12-07 18:03:38,686 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtquick3dphysics.android_arm64_v8a/6.7.3-0-202409200836qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,747 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.43178690
+2026-12-07 18:03:38,757 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtsensors.android_arm64_v8a/6.7.3-0-202409200836qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,765 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.33418307
+2026-12-07 18:03:38,767 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtquick3dphysics.android_arm64_v8a/6.7.3-0-202409200836qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,767 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:38,775 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtspeech.android_arm64_v8a/6.7.3-0-202409200836qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,851 - aqt.helper - INFO - helper 140676720376768 Downloading qtsensors...
+2026-12-07 18:03:38,851 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtsensors.android_arm64_v8a/6.7.3-0-202409200836qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,862 - aqt.installer - INFO - installer 140651372231616 Finished installation of qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.41451772
+2026-12-07 18:03:38,868 - aqt.helper - INFO - helper 139964636425152 Downloading qtspeech...
+2026-12-07 18:03:38,868 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtspeech.android_arm64_v8a/6.7.3-0-202409200836qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,874 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtvirtualkeyboard.android_arm64_v8a/6.7.3-0-202409200836qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:38,943 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtsensors.android_arm64_v8a/6.7.3-0-202409200836qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,943 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:38,953 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtspeech.android_arm64_v8a/6.7.3-0-202409200836qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:38,953 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:38,959 - aqt.helper - INFO - helper 140651372231616 Downloading qtvirtualkeyboard...
+2026-12-07 18:03:38,959 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtvirtualkeyboard.android_arm64_v8a/6.7.3-0-202409200836qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:39,045 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtvirtualkeyboard.android_arm64_v8a/6.7.3-0-202409200836qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:39,045 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:39,137 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.36382519
+2026-12-07 18:03:39,151 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebview.android_arm64_v8a/6.7.3-0-202409200836qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:39,171 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.41513986
+2026-12-07 18:03:39,185 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:39,483 - aqt.helper - INFO - helper 139964636425152 Downloading qtwebview...
+2026-12-07 18:03:39,483 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebview.android_arm64_v8a/6.7.3-0-202409200836qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:39,584 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebview.android_arm64_v8a/6.7.3-0-202409200836qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:39,584 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:39,732 - aqt.installer - INFO - installer 140651372231616 Finished installation of qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.85936263
+2026-12-07 18:03:39,744 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebchannel.android_arm64_v8a/6.7.3-0-202409200836qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:39,831 - aqt.helper - INFO - helper 140651372231616 Downloading qtwebchannel...
+2026-12-07 18:03:39,831 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebchannel.android_arm64_v8a/6.7.3-0-202409200836qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:39,847 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.69708902
+2026-12-07 18:03:39,857 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:39,912 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebchannel.android_arm64_v8a/6.7.3-0-202409200836qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:39,912 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:39,945 - aqt.helper - INFO - helper 139964636425152 Downloading qtbase...
+2026-12-07 18:03:39,945 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,035 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,035 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:40,115 - aqt.installer - INFO - installer 140651372231616 Finished installation of qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.37244643
+2026-12-07 18:03:40,127 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebsockets.android_arm64_v8a/6.7.3-0-202409200836qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:40,208 - aqt.helper - INFO - helper 140651372231616 Downloading qtwebsockets...
+2026-12-07 18:03:40,208 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebsockets.android_arm64_v8a/6.7.3-0-202409200836qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,296 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebsockets.android_arm64_v8a/6.7.3-0-202409200836qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,296 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:40,318 - aqt.helper - INFO - helper 140676720376768 Downloading qtdeclarative...
+2026-12-07 18:03:40,318 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,397 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.80149113
+2026-12-07 18:03:40,412 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qt5compat.android_arm64_v8a/6.7.3-0-202409200836qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:40,542 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,542 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:40,745 - aqt.helper - INFO - helper 140269132602304 Downloading qt5compat...
+2026-12-07 18:03:40,745 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qt5compat.android_arm64_v8a/6.7.3-0-202409200836qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,824 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qt5compat.android_arm64_v8a/6.7.3-0-202409200836qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:40,824 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:40,956 - aqt.installer - INFO - installer 140651372231616 Finished installation of qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.83141029
+2026-12-07 18:03:40,967 - aqt.helper - DEBUG - helper 140651372231616 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtshadertools.android_arm64_v8a/6.7.3-0-202409200836qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:41,047 - aqt.helper - INFO - helper 140651372231616 Downloading qtshadertools...
+2026-12-07 18:03:41,047 - aqt.installer - DEBUG - installer 140651372231616 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtshadertools.android_arm64_v8a/6.7.3-0-202409200836qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:41,093 - aqt.installer - INFO - installer 140269132602304 Finished installation of qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.68338984
+2026-12-07 18:03:41,104 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquick3d.android_arm64_v8a/6.7.3-0-202409200836qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:41,134 - aqt.helper - DEBUG - helper 140651372231616 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtshadertools.android_arm64_v8a/6.7.3-0-202409200836qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:41,134 - aqt.helper - INFO - helper 140651372231616 Redirected: mirror.accum.se
+2026-12-07 18:03:41,184 - aqt.helper - INFO - helper 140269132602304 Downloading qtquick3d...
+2026-12-07 18:03:41,184 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquick3d.android_arm64_v8a/6.7.3-0-202409200836qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:41,270 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquick3d.android_arm64_v8a/6.7.3-0-202409200836qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:41,270 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:41,410 - aqt.installer - INFO - installer 140651372231616 Finished installation of qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.44492914
+2026-12-07 18:03:41,963 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.86054336
+2026-12-07 18:03:41,975 - aqt.helper - DEBUG - helper 140269132602304 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquicktimeline.android_arm64_v8a/6.7.3-0-202409200836qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:42,596 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 2.74020145
+2026-12-07 18:03:42,614 - aqt.helper - DEBUG - helper 139964636425152 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:42,701 - aqt.helper - INFO - helper 139964636425152 Downloading qtsvg...
+2026-12-07 18:03:42,701 - aqt.installer - DEBUG - installer 139964636425152 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:42,779 - aqt.helper - DEBUG - helper 139964636425152 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:42,779 - aqt.helper - INFO - helper 139964636425152 Redirected: mirror.accum.se
+2026-12-07 18:03:42,959 - aqt.installer - INFO - installer 139964636425152 Finished installation of qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.34638317
+2026-12-07 18:03:43,071 - aqt.helper - INFO - helper 140269132602304 Downloading qtquicktimeline...
+2026-12-07 18:03:43,071 - aqt.installer - DEBUG - installer 140269132602304 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquicktimeline.android_arm64_v8a/6.7.3-0-202409200836qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:43,151 - aqt.helper - DEBUG - helper 140269132602304 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquicktimeline.android_arm64_v8a/6.7.3-0-202409200836qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:43,151 - aqt.helper - INFO - helper 140269132602304 Redirected: mirror.accum.se
+2026-12-07 18:03:43,330 - aqt.installer - INFO - installer 140269132602304 Finished installation of qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.35639946
+2026-12-07 18:03:44,837 - aqt.installer - INFO - installer 140676720376768 Finished installation of qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 5.65332749
+2026-12-07 18:03:44,853 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:44,934 - aqt.helper - INFO - helper 140676720376768 Downloading qttools...
+2026-12-07 18:03:44,934 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:45,013 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:45,013 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:45,578 - aqt.installer - INFO - installer 140676720376768 Finished installation of qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.72694480
+2026-12-07 18:03:45,588 - aqt.helper - DEBUG - helper 140676720376768 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:03:45,667 - aqt.helper - INFO - helper 140676720376768 Downloading qttranslations...
+2026-12-07 18:03:45,667 - aqt.installer - DEBUG - installer 140676720376768 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:45,746 - aqt.helper - DEBUG - helper 140676720376768 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:03:45,746 - aqt.helper - INFO - helper 140676720376768 Redirected: mirror.accum.se
+2026-12-07 18:03:46,122 - aqt.installer - INFO - installer 140676720376768 Finished installation of qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.53580566
+2026-12-07 18:03:46,202 - aqt.updater - INFO - updater 140117818665920 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake
+2026-12-07 18:03:46,202 - aqt.updater - INFO - updater 140117818665920 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths
+2026-12-07 18:03:46,202 - aqt.updater - INFO - updater 140117818665920 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake6
+2026-12-07 18:03:46,203 - aqt.updater - INFO - updater 140117818665920 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths6
+2026-12-07 18:03:46,203 - aqt.updater - INFO - updater 140117818665920 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/target_qt.conf
+2026-12-07 18:03:46,204 - aqt.main - INFO - installer 140117818665920 Finished installation
+2026-12-07 18:03:46,204 - aqt.main - INFO - installer 140117818665920 Time elapsed: 11.09195376 second
+2026-12-07 18:11:51,110 - aqt.main - INFO - installer 139806707981248 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 18:11:51,111 - aqt.helper - DEBUG - helper 139806707981248 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/Updates.xml.sha256
+2026-12-07 18:11:51,722 - aqt.helper - DEBUG - helper 139874108484544 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtbase-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z.sha256
+2026-12-07 18:11:51,723 - aqt.helper - DEBUG - helper 139812775279552 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtsvg-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z.sha256
+2026-12-07 18:11:51,724 - aqt.helper - DEBUG - helper 140581807717312 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtdeclarative-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z.sha256
+2026-12-07 18:11:51,727 - aqt.helper - DEBUG - helper 139775680383936 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qttools-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z.sha256
+2026-12-07 18:11:51,814 - aqt.helper - INFO - helper 139874108484544 Downloading qtbase...
+2026-12-07 18:11:51,814 - aqt.installer - DEBUG - installer 139874108484544 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtbase-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,816 - aqt.helper - INFO - helper 139812775279552 Downloading qtsvg...
+2026-12-07 18:11:51,817 - aqt.installer - DEBUG - installer 139812775279552 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtsvg-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,826 - aqt.helper - INFO - helper 140581807717312 Downloading qtdeclarative...
+2026-12-07 18:11:51,826 - aqt.installer - DEBUG - installer 140581807717312 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtdeclarative-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,827 - aqt.helper - INFO - helper 139775680383936 Downloading qttools...
+2026-12-07 18:11:51,828 - aqt.installer - DEBUG - installer 139775680383936 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qttools-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,905 - aqt.helper - DEBUG - helper 139812775279552 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtsvg-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,905 - aqt.helper - INFO - helper 139812775279552 Redirected: mirror.accum.se
+2026-12-07 18:11:51,906 - aqt.helper - DEBUG - helper 139874108484544 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtbase-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,906 - aqt.helper - INFO - helper 139874108484544 Redirected: mirror.accum.se
+2026-12-07 18:11:51,917 - aqt.helper - DEBUG - helper 139775680383936 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qttools-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,917 - aqt.helper - INFO - helper 139775680383936 Redirected: mirror.accum.se
+2026-12-07 18:11:51,919 - aqt.helper - DEBUG - helper 140581807717312 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtdeclarative-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:51,919 - aqt.helper - INFO - helper 140581807717312 Redirected: mirror.accum.se
+2026-12-07 18:11:52,773 - aqt.installer - INFO - installer 139812775279552 Finished installation of qtsvg-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z in 1.05092256
+2026-12-07 18:11:52,784 - aqt.helper - DEBUG - helper 139812775279552 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qttranslations-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z.sha256
+2026-12-07 18:11:52,892 - aqt.helper - INFO - helper 139812775279552 Downloading qttranslations...
+2026-12-07 18:11:52,892 - aqt.installer - DEBUG - installer 139812775279552 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qttranslations-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:53,001 - aqt.helper - DEBUG - helper 139812775279552 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qttranslations-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:53,001 - aqt.helper - INFO - helper 139812775279552 Redirected: mirror.accum.se
+2026-12-07 18:11:53,603 - aqt.installer - INFO - installer 139812775279552 Finished installation of qttranslations-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z in 0.82067482
+2026-12-07 18:11:53,614 - aqt.helper - DEBUG - helper 139812775279552 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtwayland-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z.sha256
+2026-12-07 18:11:53,728 - aqt.helper - INFO - helper 139812775279552 Downloading qtwayland...
+2026-12-07 18:11:53,728 - aqt.installer - DEBUG - installer 139812775279552 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtwayland-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:53,843 - aqt.helper - DEBUG - helper 139812775279552 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836qtwayland-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z
+2026-12-07 18:11:53,843 - aqt.helper - INFO - helper 139812775279552 Redirected: mirror.accum.se
+2026-12-07 18:11:54,295 - aqt.installer - INFO - installer 139812775279552 Finished installation of qtwayland-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z in 0.68217369
+2026-12-07 18:11:54,306 - aqt.helper - DEBUG - helper 139812775279552 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836icu-linux-Rhel8.6-x86_64.7z.sha256
+2026-12-07 18:11:54,414 - aqt.helper - INFO - helper 139812775279552 Downloading icu...
+2026-12-07 18:11:54,414 - aqt.installer - DEBUG - installer 139812775279552 Download URL: https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836icu-linux-Rhel8.6-x86_64.7z
+2026-12-07 18:11:54,848 - aqt.helper - DEBUG - helper 139812775279552 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/linux_x64/desktop/qt6_673/qt.qt6.673.linux_gcc_64/6.7.3-0-202409200836icu-linux-Rhel8.6-x86_64.7z
+2026-12-07 18:11:54,848 - aqt.helper - INFO - helper 139812775279552 Redirected: mirror.accum.se
+2026-12-07 18:11:56,852 - aqt.installer - INFO - installer 139775680383936 Finished installation of qttools-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z in 5.12667422
+2026-12-07 18:11:58,224 - aqt.installer - INFO - installer 139812775279552 Finished installation of icu-linux-Rhel8.6-x86_64.7z in 3.91930820
+2026-12-07 18:12:00,017 - aqt.installer - INFO - installer 139874108484544 Finished installation of qtbase-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z in 8.29638013
+2026-12-07 18:12:04,943 - aqt.installer - INFO - installer 140581807717312 Finished installation of qtdeclarative-Linux-RHEL_8_8-GCC-Linux-RHEL_8_8-X86_64.7z in 13.22046159
+2026-12-07 18:12:05,045 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/bin/qmake
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2BasicStyleImpl.pc
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6WaylandClient.pc
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Widgets.pc
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlWorkerScript.pc
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6UiPlugin.pc
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2Universal.pc
+2026-12-07 18:12:05,049 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickWidgets.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Svg.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6OpenGLWidgets.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Quick.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlCompiler.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlIntegration.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Qml.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6LabsSettings.pc
+2026-12-07 18:12:05,050 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Linguist.pc
+2026-12-07 18:12:05,051 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Gui.pc
+2026-12-07 18:12:05,051 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Core.pc
+2026-12-07 18:12:05,051 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6PrintSupport.pc
+2026-12-07 18:12:05,051 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlCore.pc
+2026-12-07 18:12:05,051 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickDialogs2QuickImpl.pc
+2026-12-07 18:12:05,051 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2MaterialStyleImpl.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickTest.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Test.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2Fusion.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2Basic.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6UiTools.pc
+2026-12-07 18:12:05,052 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlNetwork.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickTemplates2.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Designer.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Xml.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6OpenGL.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickDialogs2.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Network.pc
+2026-12-07 18:12:05,053 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6LabsAnimation.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6LabsQmlModels.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6SvgWidgets.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Sql.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Concurrent.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlModels.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6DBus.pc
+2026-12-07 18:12:05,054 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2FusionStyleImpl.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6LabsWavefrontMesh.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickDialogs2Utils.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlXmlListModel.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlBuiltins.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Help.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6Platform.pc
+2026-12-07 18:12:05,055 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2UniversalStyleImpl.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2Imagine.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6LabsFolderListModel.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2ImagineStyleImpl.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QmlLocalStorage.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickLayouts.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2Material.pc
+2026-12-07 18:12:05,056 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6LabsSharedImage.pc
+2026-12-07 18:12:05,057 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/pkgconfig/Qt6QuickControls2Impl.pc
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlBuiltins.prl
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlXmlListModel.prl
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2Material.prl
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6InputSupport.prl
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Qml.prl
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6LabsSettings.prl
+2026-12-07 18:12:05,058 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2Fusion.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlWorkerScript.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6WaylandClient.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6WaylandEglClientHwIntegration.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickDialogs2.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlDebug.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Widgets.prl
+2026-12-07 18:12:05,059 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Svg.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2FusionStyleImpl.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Core.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6LabsWavefrontMesh.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2UniversalStyleImpl.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlLocalStorage.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickEffects.prl
+2026-12-07 18:12:05,060 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Gui.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6UiTools.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlNetwork.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6LabsAnimation.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Help.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6XcbQpa.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2Impl.prl
+2026-12-07 18:12:05,061 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2Imagine.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Concurrent.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickTemplates2.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6DBus.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickWidgets.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6PacketProtocol.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6LabsFolderListModel.prl
+2026-12-07 18:12:05,062 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6WlShellIntegration.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6EglFsKmsSupport.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Designer.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2MaterialStyleImpl.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickDialogs2Utils.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlLS.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlToolingSettings.prl
+2026-12-07 18:12:05,063 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Sql.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlDom.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6LabsQmlModels.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Xml.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickParticles.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6EglFsKmsGbmSupport.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Test.prl
+2026-12-07 18:12:05,064 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlModels.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickTestUtils.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6LabsSharedImage.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2Basic.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Quick.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickShapes.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6FbSupport.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickLayouts.prl
+2026-12-07 18:12:05,065 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6KmsSupport.prl
+2026-12-07 18:12:05,066 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6OpenGL.prl
+2026-12-07 18:12:05,066 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlTypeRegistrar.prl
+2026-12-07 18:12:05,066 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickDialogs2QuickImpl.prl
+2026-12-07 18:12:05,066 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6OpenGLWidgets.prl
+2026-12-07 18:12:05,066 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6SvgWidgets.prl
+2026-12-07 18:12:05,066 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickTest.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2ImagineStyleImpl.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControlsTestUtils.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6Network.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6PrintSupport.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6DeviceDiscoverySupport.prl
+2026-12-07 18:12:05,067 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2BasicStyleImpl.prl
+2026-12-07 18:12:05,068 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlCompiler.prl
+2026-12-07 18:12:05,068 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6DesignerComponents.prl
+2026-12-07 18:12:05,068 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6ExampleIcons.prl
+2026-12-07 18:12:05,068 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6EglFSDeviceIntegration.prl
+2026-12-07 18:12:05,068 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QuickControls2Universal.prl
+2026-12-07 18:12:05,068 - aqt.updater - INFO - updater 139806707981248 Patching /home/olle/Qt/6.7.3/gcc_64/lib/libQt6QmlCore.prl
+2026-12-07 18:12:05,069 - aqt.main - INFO - installer 139806707981248 Finished installation
+2026-12-07 18:12:05,069 - aqt.main - INFO - installer 139806707981248 Time elapsed: 13.95871192 second
+2026-12-07 18:12:57,545 - aqt.main - INFO - installer 140190978137024 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 18:12:57,545 - aqt.main - INFO - installer 140190978137024 Found installed linux-desktop Qt at /home/olle/Qt/6.7.3/gcc_64
+2026-12-07 18:12:57,545 - aqt.helper - DEBUG - helper 140190978137024 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:12:58,167 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qt3d.android_arm64_v8a/6.7.3-0-202409200836qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,170 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtdatavis3d.android_arm64_v8a/6.7.3-0-202409200836qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,174 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qthttpserver.android_arm64_v8a/6.7.3-0-202409200836qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,178 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlottie.android_arm64_v8a/6.7.3-0-202409200836qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,261 - aqt.helper - INFO - helper 140683508960192 Downloading qt3d...
+2026-12-07 18:12:58,261 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qt3d.android_arm64_v8a/6.7.3-0-202409200836qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,266 - aqt.helper - INFO - helper 139987509595072 Downloading qtdatavis3d...
+2026-12-07 18:12:58,267 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtdatavis3d.android_arm64_v8a/6.7.3-0-202409200836qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,272 - aqt.helper - INFO - helper 140086149299136 Downloading qthttpserver...
+2026-12-07 18:12:58,272 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qthttpserver.android_arm64_v8a/6.7.3-0-202409200836qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,273 - aqt.helper - INFO - helper 140289200180160 Downloading qtlottie...
+2026-12-07 18:12:58,273 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlottie.android_arm64_v8a/6.7.3-0-202409200836qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,347 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qt3d.android_arm64_v8a/6.7.3-0-202409200836qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,348 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:12:58,361 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtdatavis3d.android_arm64_v8a/6.7.3-0-202409200836qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,361 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:12:58,364 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlottie.android_arm64_v8a/6.7.3-0-202409200836qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,364 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:12:58,365 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qthttpserver.android_arm64_v8a/6.7.3-0-202409200836qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,365 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:12:58,524 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtlottie-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.34724443
+2026-12-07 18:12:58,535 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,556 - aqt.installer - INFO - installer 140086149299136 Finished installation of qthttpserver-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.38343980
+2026-12-07 18:12:58,572 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtimageformats.android_arm64_v8a/6.7.3-0-202409200836qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,620 - aqt.helper - INFO - helper 140289200180160 Downloading qtmultimedia...
+2026-12-07 18:12:58,621 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,653 - aqt.helper - INFO - helper 140086149299136 Downloading qtimageformats...
+2026-12-07 18:12:58,653 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtimageformats.android_arm64_v8a/6.7.3-0-202409200836qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,693 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtdatavis3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.52398465
+2026-12-07 18:12:58,707 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgraphs.android_arm64_v8a/6.7.3-0-202409200836qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:58,708 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,708 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:12:58,740 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtimageformats.android_arm64_v8a/6.7.3-0-202409200836qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,740 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:12:58,794 - aqt.helper - INFO - helper 139987509595072 Downloading qtgraphs...
+2026-12-07 18:12:58,794 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgraphs.android_arm64_v8a/6.7.3-0-202409200836qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,878 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgraphs.android_arm64_v8a/6.7.3-0-202409200836qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:58,878 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:12:58,918 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtimageformats-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.34862564
+2026-12-07 18:12:58,933 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlocation.android_arm64_v8a/6.7.3-0-202409200836qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:59,030 - aqt.helper - INFO - helper 140086149299136 Downloading qtlocation...
+2026-12-07 18:12:59,030 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlocation.android_arm64_v8a/6.7.3-0-202409200836qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,200 - aqt.installer - INFO - installer 140683508960192 Finished installation of qt3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.03466964
+2026-12-07 18:12:59,213 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtcharts.android_arm64_v8a/6.7.3-0-202409200836qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:59,302 - aqt.helper - INFO - helper 140683508960192 Downloading qtcharts...
+2026-12-07 18:12:59,303 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtcharts.android_arm64_v8a/6.7.3-0-202409200836qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,382 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtcharts.android_arm64_v8a/6.7.3-0-202409200836qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,382 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:12:59,678 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtgraphs-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.97241961
+2026-12-07 18:12:59,691 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgrpc.android_arm64_v8a/6.7.3-0-202409200836qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:59,705 - aqt.installer - INFO - installer 140683508960192 Finished installation of qtcharts-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.49306804
+2026-12-07 18:12:59,718 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtconnectivity.android_arm64_v8a/6.7.3-0-202409200836qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:59,771 - aqt.helper - INFO - helper 139987509595072 Downloading qtgrpc...
+2026-12-07 18:12:59,771 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgrpc.android_arm64_v8a/6.7.3-0-202409200836qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,804 - aqt.helper - INFO - helper 140683508960192 Downloading qtconnectivity...
+2026-12-07 18:12:59,804 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtconnectivity.android_arm64_v8a/6.7.3-0-202409200836qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,851 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtgrpc.android_arm64_v8a/6.7.3-0-202409200836qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,851 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:12:59,882 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.34802617
+2026-12-07 18:12:59,885 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtconnectivity.android_arm64_v8a/6.7.3-0-202409200836qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:12:59,885 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:12:59,893 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtnetworkauth.android_arm64_v8a/6.7.3-0-202409200836qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:12:59,981 - aqt.helper - INFO - helper 140289200180160 Downloading qtnetworkauth...
+2026-12-07 18:12:59,981 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtnetworkauth.android_arm64_v8a/6.7.3-0-202409200836qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,068 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtnetworkauth.android_arm64_v8a/6.7.3-0-202409200836qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,068 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:00,110 - aqt.installer - INFO - installer 140683508960192 Finished installation of qtconnectivity-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.39353520
+2026-12-07 18:13:00,121 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpdf.android_arm64_v8a/6.7.3-202409200836qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,128 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtlocation.android_arm64_v8a/6.7.3-0-202409200836qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,128 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:00,140 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtgrpc-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.45160944
+2026-12-07 18:13:00,154 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtremoteobjects.android_arm64_v8a/6.7.3-0-202409200836qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,204 - aqt.helper - INFO - helper 140683508960192 Downloading qtpdf...
+2026-12-07 18:13:00,204 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpdf.android_arm64_v8a/6.7.3-202409200836qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,206 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtnetworkauth-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.31414910
+2026-12-07 18:13:00,217 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialbus.android_arm64_v8a/6.7.3-0-202409200836qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,237 - aqt.helper - INFO - helper 139987509595072 Downloading qtremoteobjects...
+2026-12-07 18:13:00,237 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtremoteobjects.android_arm64_v8a/6.7.3-0-202409200836qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,286 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpdf.android_arm64_v8a/6.7.3-202409200836qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,286 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:13:00,302 - aqt.helper - INFO - helper 140289200180160 Downloading qtserialbus...
+2026-12-07 18:13:00,302 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialbus.android_arm64_v8a/6.7.3-0-202409200836qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,330 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtremoteobjects.android_arm64_v8a/6.7.3-0-202409200836qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,330 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:13:00,383 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialbus.android_arm64_v8a/6.7.3-0-202409200836qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,383 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:00,427 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtlocation-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.49613006
+2026-12-07 18:13:00,440 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtvirtualkeyboard.android_arm64_v8a/6.7.3-0-202409200836qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,528 - aqt.helper - INFO - helper 140086149299136 Downloading qtvirtualkeyboard...
+2026-12-07 18:13:00,529 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtvirtualkeyboard.android_arm64_v8a/6.7.3-0-202409200836qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,585 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtremoteobjects-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.43261450
+2026-12-07 18:13:00,597 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtscxml.android_arm64_v8a/6.7.3-0-202409200836qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,618 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtvirtualkeyboard.android_arm64_v8a/6.7.3-0-202409200836qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,619 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:00,631 - aqt.installer - INFO - installer 140683508960192 Finished installation of qtpdf-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.51159513
+2026-12-07 18:13:00,643 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtserialbus-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.42704757
+2026-12-07 18:13:00,648 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpositioning.android_arm64_v8a/6.7.3-0-202409200836qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,654 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialport.android_arm64_v8a/6.7.3-0-202409200836qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:00,686 - aqt.helper - INFO - helper 139987509595072 Downloading qtscxml...
+2026-12-07 18:13:00,686 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtscxml.android_arm64_v8a/6.7.3-0-202409200836qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,735 - aqt.helper - INFO - helper 140683508960192 Downloading qtpositioning...
+2026-12-07 18:13:00,735 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpositioning.android_arm64_v8a/6.7.3-0-202409200836qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,740 - aqt.helper - INFO - helper 140289200180160 Downloading qtserialport...
+2026-12-07 18:13:00,740 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialport.android_arm64_v8a/6.7.3-0-202409200836qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,768 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtscxml.android_arm64_v8a/6.7.3-0-202409200836qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,768 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:13:00,824 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtpositioning.android_arm64_v8a/6.7.3-0-202409200836qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,824 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:13:00,826 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtserialport.android_arm64_v8a/6.7.3-0-202409200836qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:00,826 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:00,954 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtserialport-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.30107852
+2026-12-07 18:13:00,967 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtspeech.android_arm64_v8a/6.7.3-0-202409200836qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,006 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtscxml-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.41059005
+2026-12-07 18:13:01,019 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtsensors.android_arm64_v8a/6.7.3-0-202409200836qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,047 - aqt.installer - INFO - installer 140683508960192 Finished installation of qtpositioning-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.40138852
+2026-12-07 18:13:01,048 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtvirtualkeyboard-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.60950640
+2026-12-07 18:13:01,059 - aqt.helper - INFO - helper 140289200180160 Downloading qtspeech...
+2026-12-07 18:13:01,059 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtspeech.android_arm64_v8a/6.7.3-0-202409200836qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,062 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtquick3dphysics.android_arm64_v8a/6.7.3-0-202409200836qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,063 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebchannel.android_arm64_v8a/6.7.3-0-202409200836qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,101 - aqt.helper - INFO - helper 139987509595072 Downloading qtsensors...
+2026-12-07 18:13:01,101 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtsensors.android_arm64_v8a/6.7.3-0-202409200836qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,158 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtspeech.android_arm64_v8a/6.7.3-0-202409200836qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,158 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:01,161 - aqt.helper - INFO - helper 140683508960192 Downloading qtquick3dphysics...
+2026-12-07 18:13:01,161 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtquick3dphysics.android_arm64_v8a/6.7.3-0-202409200836qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,164 - aqt.helper - INFO - helper 140086149299136 Downloading qtwebchannel...
+2026-12-07 18:13:01,164 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebchannel.android_arm64_v8a/6.7.3-0-202409200836qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,196 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtsensors.android_arm64_v8a/6.7.3-0-202409200836qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,196 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:13:01,247 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtquick3dphysics.android_arm64_v8a/6.7.3-0-202409200836qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,247 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:13:01,251 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebchannel.android_arm64_v8a/6.7.3-0-202409200836qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,251 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:01,400 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtwebchannel-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.33900793
+2026-12-07 18:13:01,411 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebsockets.android_arm64_v8a/6.7.3-0-202409200836qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,445 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtspeech-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.48014766
+2026-12-07 18:13:01,457 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebview.android_arm64_v8a/6.7.3-0-202409200836qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,502 - aqt.helper - INFO - helper 140086149299136 Downloading qtwebsockets...
+2026-12-07 18:13:01,502 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebsockets.android_arm64_v8a/6.7.3-0-202409200836qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,544 - aqt.helper - INFO - helper 140289200180160 Downloading qtwebview...
+2026-12-07 18:13:01,545 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebview.android_arm64_v8a/6.7.3-0-202409200836qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,653 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebview.android_arm64_v8a/6.7.3-0-202409200836qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,653 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:01,770 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtsensors-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.75263532
+2026-12-07 18:13:01,784 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,823 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtwebsockets.android_arm64_v8a/6.7.3-0-202409200836qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,824 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:01,875 - aqt.helper - INFO - helper 139987509595072 Downloading qtdeclarative...
+2026-12-07 18:13:01,875 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,911 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtwebview-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.45563141
+2026-12-07 18:13:01,922 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:01,965 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtwebsockets-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.55555683
+2026-12-07 18:13:01,967 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:01,967 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:13:01,979 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qt5compat.android_arm64_v8a/6.7.3-0-202409200836qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:02,015 - aqt.helper - INFO - helper 140289200180160 Downloading qtbase...
+2026-12-07 18:13:02,015 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:02,067 - aqt.helper - INFO - helper 140086149299136 Downloading qt5compat...
+2026-12-07 18:13:02,067 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qt5compat.android_arm64_v8a/6.7.3-0-202409200836qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:02,110 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:02,111 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:02,156 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qt5compat.android_arm64_v8a/6.7.3-0-202409200836qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:02,156 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:02,816 - aqt.installer - INFO - installer 140683508960192 Finished installation of qtquick3dphysics-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.75528939
+2026-12-07 18:13:02,828 - aqt.helper - DEBUG - helper 140683508960192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtshadertools.android_arm64_v8a/6.7.3-0-202409200836qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:02,937 - aqt.helper - INFO - helper 140683508960192 Downloading qtshadertools...
+2026-12-07 18:13:02,937 - aqt.installer - DEBUG - installer 140683508960192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtshadertools.android_arm64_v8a/6.7.3-0-202409200836qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:03,024 - aqt.helper - DEBUG - helper 140683508960192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtshadertools.android_arm64_v8a/6.7.3-0-202409200836qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:03,024 - aqt.helper - INFO - helper 140683508960192 Redirected: mirror.accum.se
+2026-12-07 18:13:03,064 - aqt.installer - INFO - installer 140086149299136 Finished installation of qt5compat-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.08641577
+2026-12-07 18:13:03,075 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquick3d.android_arm64_v8a/6.7.3-0-202409200836qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:03,161 - aqt.helper - INFO - helper 140086149299136 Downloading qtquick3d...
+2026-12-07 18:13:03,161 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquick3d.android_arm64_v8a/6.7.3-0-202409200836qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:03,249 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquick3d.android_arm64_v8a/6.7.3-0-202409200836qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:03,249 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:03,254 - aqt.installer - INFO - installer 140683508960192 Finished installation of qtshadertools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.42747606
+2026-12-07 18:13:03,998 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtquick3d-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.92435922
+2026-12-07 18:13:04,011 - aqt.helper - DEBUG - helper 140086149299136 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquicktimeline.android_arm64_v8a/6.7.3-0-202409200836qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:04,098 - aqt.helper - INFO - helper 140086149299136 Downloading qtquicktimeline...
+2026-12-07 18:13:04,099 - aqt.installer - DEBUG - installer 140086149299136 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquicktimeline.android_arm64_v8a/6.7.3-0-202409200836qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:04,179 - aqt.helper - DEBUG - helper 140086149299136 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.qtquicktimeline.android_arm64_v8a/6.7.3-0-202409200836qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:04,179 - aqt.helper - INFO - helper 140086149299136 Redirected: mirror.accum.se
+2026-12-07 18:13:04,342 - aqt.installer - INFO - installer 140086149299136 Finished installation of qtquicktimeline-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.33288039
+2026-12-07 18:13:05,232 - aqt.installer - INFO - installer 139987509595072 Finished installation of qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 3.44987225
+2026-12-07 18:13:05,249 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:05,329 - aqt.helper - INFO - helper 139987509595072 Downloading qttools...
+2026-12-07 18:13:05,329 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:05,408 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:05,408 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:13:05,627 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 3.70610786
+2026-12-07 18:13:05,646 - aqt.helper - DEBUG - helper 140289200180160 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:05,726 - aqt.helper - INFO - helper 140289200180160 Downloading qtsvg...
+2026-12-07 18:13:05,726 - aqt.installer - DEBUG - installer 140289200180160 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:05,811 - aqt.helper - DEBUG - helper 140289200180160 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:05,811 - aqt.helper - INFO - helper 140289200180160 Redirected: mirror.accum.se
+2026-12-07 18:13:05,909 - aqt.installer - INFO - installer 139987509595072 Finished installation of qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.66099612
+2026-12-07 18:13:05,920 - aqt.helper - DEBUG - helper 139987509595072 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:13:05,986 - aqt.installer - INFO - installer 140289200180160 Finished installation of qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.34179695
+2026-12-07 18:13:06,008 - aqt.helper - INFO - helper 139987509595072 Downloading qttranslations...
+2026-12-07 18:13:06,008 - aqt.installer - DEBUG - installer 139987509595072 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:06,091 - aqt.helper - DEBUG - helper 139987509595072 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:13:06,091 - aqt.helper - INFO - helper 139987509595072 Redirected: mirror.accum.se
+2026-12-07 18:13:06,432 - aqt.installer - INFO - installer 139987509595072 Finished installation of qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.51295126
+2026-12-07 18:13:06,525 - aqt.updater - INFO - updater 140190978137024 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake
+2026-12-07 18:13:06,526 - aqt.updater - INFO - updater 140190978137024 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths
+2026-12-07 18:13:06,526 - aqt.updater - INFO - updater 140190978137024 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake6
+2026-12-07 18:13:06,526 - aqt.updater - INFO - updater 140190978137024 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths6
+2026-12-07 18:13:06,527 - aqt.updater - INFO - updater 140190978137024 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/target_qt.conf
+2026-12-07 18:13:06,527 - aqt.main - INFO - installer 140190978137024 Finished installation
+2026-12-07 18:13:06,527 - aqt.main - INFO - installer 140190978137024 Time elapsed: 8.98300354 second
+2026-12-07 18:14:05,571 - aqt.main - INFO - installer 139946718518208 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 18:14:05,572 - aqt.main - INFO - installer 139946718518208 Found installed linux-desktop Qt at /home/olle/Qt/6.7.3/gcc_64
+2026-12-07 18:14:05,572 - aqt.helper - DEBUG - helper 139946718518208 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/Updates.xml.sha256
+2026-12-07 18:14:06,184 - aqt.helper - DEBUG - helper 140083081362368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:14:06,192 - aqt.helper - DEBUG - helper 139729839328192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:14:06,206 - aqt.helper - DEBUG - helper 140497413594048 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:14:06,224 - aqt.helper - DEBUG - helper 139736128793536 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:14:06,272 - aqt.helper - INFO - helper 140083081362368 Downloading qtbase...
+2026-12-07 18:14:06,272 - aqt.installer - DEBUG - installer 140083081362368 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,286 - aqt.helper - INFO - helper 139729839328192 Downloading qtsvg...
+2026-12-07 18:14:06,287 - aqt.installer - DEBUG - installer 139729839328192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,306 - aqt.helper - INFO - helper 140497413594048 Downloading qtdeclarative...
+2026-12-07 18:14:06,306 - aqt.installer - DEBUG - installer 140497413594048 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,322 - aqt.helper - INFO - helper 139736128793536 Downloading qttools...
+2026-12-07 18:14:06,322 - aqt.installer - DEBUG - installer 139736128793536 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,358 - aqt.helper - DEBUG - helper 140083081362368 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,358 - aqt.helper - INFO - helper 140083081362368 Redirected: mirror.accum.se
+2026-12-07 18:14:06,379 - aqt.helper - DEBUG - helper 139729839328192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,379 - aqt.helper - INFO - helper 139729839328192 Redirected: mirror.accum.se
+2026-12-07 18:14:06,389 - aqt.helper - DEBUG - helper 140497413594048 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,389 - aqt.helper - INFO - helper 140497413594048 Redirected: mirror.accum.se
+2026-12-07 18:14:06,416 - aqt.helper - DEBUG - helper 139736128793536 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,416 - aqt.helper - INFO - helper 139736128793536 Redirected: mirror.accum.se
+2026-12-07 18:14:06,583 - aqt.installer - INFO - installer 139729839328192 Finished installation of qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.39234868
+2026-12-07 18:14:06,597 - aqt.helper - DEBUG - helper 139729839328192 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 18:14:06,712 - aqt.helper - INFO - helper 139729839328192 Downloading qttranslations...
+2026-12-07 18:14:06,712 - aqt.installer - DEBUG - installer 139729839328192 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,825 - aqt.helper - DEBUG - helper 139729839328192 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 18:14:06,825 - aqt.helper - INFO - helper 139729839328192 Redirected: mirror.accum.se
+2026-12-07 18:14:07,061 - aqt.installer - INFO - installer 139736128793536 Finished installation of qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.83822840
+2026-12-07 18:14:07,540 - aqt.installer - INFO - installer 139729839328192 Finished installation of qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.94422287
+2026-12-07 18:14:09,059 - aqt.installer - INFO - installer 140083081362368 Finished installation of qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 2.87640420
+2026-12-07 18:14:10,137 - aqt.installer - INFO - installer 140497413594048 Finished installation of qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 3.93296503
+2026-12-07 18:14:10,226 - aqt.updater - INFO - updater 139946718518208 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake
+2026-12-07 18:14:10,227 - aqt.updater - INFO - updater 139946718518208 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths
+2026-12-07 18:14:10,227 - aqt.updater - INFO - updater 139946718518208 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake6
+2026-12-07 18:14:10,227 - aqt.updater - INFO - updater 139946718518208 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths6
+2026-12-07 18:14:10,228 - aqt.updater - INFO - updater 139946718518208 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/target_qt.conf
+2026-12-07 18:14:10,228 - aqt.main - INFO - installer 139946718518208 Finished installation
+2026-12-07 18:14:10,228 - aqt.main - INFO - installer 139946718518208 Time elapsed: 4.65749062 second
+2026-12-07 19:40:21,468 - aqt.main - INFO - installer 140131171621824 aqtinstall(aqt) v3.3.0 on Python 3.14.10 [CPython GCC 16.2.1 20260810]
+2026-12-07 19:40:21,468 - aqt.main - INFO - installer 140131171621824 Found installed linux-desktop Qt at /home/olle/Qt/6.7.3/gcc_64
+2026-12-07 19:40:21,468 - aqt.helper - DEBUG - helper 140131171621824 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/Updates.xml.sha256
+2026-12-07 19:40:22,085 - aqt.helper - DEBUG - helper 140357770709952 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 19:40:22,090 - aqt.helper - DEBUG - helper 140303571581888 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 19:40:22,093 - aqt.helper - DEBUG - helper 140024125725632 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 19:40:22,095 - aqt.helper - DEBUG - helper 140486997265344 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 19:40:22,174 - aqt.helper - INFO - helper 140357770709952 Downloading qtmultimedia...
+2026-12-07 19:40:22,174 - aqt.installer - DEBUG - installer 140357770709952 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,185 - aqt.helper - INFO - helper 140303571581888 Downloading qtbase...
+2026-12-07 19:40:22,185 - aqt.installer - DEBUG - installer 140303571581888 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,192 - aqt.helper - INFO - helper 140024125725632 Downloading qtsvg...
+2026-12-07 19:40:22,192 - aqt.installer - DEBUG - installer 140024125725632 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,193 - aqt.helper - INFO - helper 140486997265344 Downloading qtdeclarative...
+2026-12-07 19:40:22,194 - aqt.installer - DEBUG - installer 140486997265344 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,269 - aqt.helper - DEBUG - helper 140357770709952 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.addons.qtmultimedia.android_arm64_v8a/6.7.3-0-202409200836qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,269 - aqt.helper - INFO - helper 140357770709952 Redirected: mirror.accum.se
+2026-12-07 19:40:22,273 - aqt.helper - DEBUG - helper 140303571581888 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,273 - aqt.helper - INFO - helper 140303571581888 Redirected: mirror.accum.se
+2026-12-07 19:40:22,276 - aqt.helper - DEBUG - helper 140024125725632 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,276 - aqt.helper - INFO - helper 140024125725632 Redirected: mirror.accum.se
+2026-12-07 19:40:22,288 - aqt.helper - DEBUG - helper 140486997265344 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,288 - aqt.helper - INFO - helper 140486997265344 Redirected: mirror.accum.se
+2026-12-07 19:40:22,536 - aqt.installer - INFO - installer 140024125725632 Finished installation of qtsvg-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.44443664
+2026-12-07 19:40:22,546 - aqt.helper - DEBUG - helper 140024125725632 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 19:40:22,649 - aqt.helper - INFO - helper 140024125725632 Downloading qttools...
+2026-12-07 19:40:22,650 - aqt.installer - DEBUG - installer 140024125725632 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,764 - aqt.helper - DEBUG - helper 140024125725632 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:22,764 - aqt.helper - INFO - helper 140024125725632 Redirected: mirror.accum.se
+2026-12-07 19:40:24,134 - aqt.installer - INFO - installer 140024125725632 Finished installation of qttools-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 1.58981582
+2026-12-07 19:40:24,150 - aqt.helper - DEBUG - helper 140024125725632 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z.sha256
+2026-12-07 19:40:24,230 - aqt.helper - INFO - helper 140024125725632 Downloading qttranslations...
+2026-12-07 19:40:24,230 - aqt.installer - DEBUG - installer 140024125725632 Download URL: https://download.qt.io/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:24,323 - aqt.helper - DEBUG - helper 140024125725632 Asked to redirect(302) to: https://mirror.accum.se/mirror/qt.io/qtproject/online/qtsdkrepository/all_os/android/qt6_673_arm64_v8a/qt.qt6.673.android_arm64_v8a/6.7.3-0-202409200836qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z
+2026-12-07 19:40:24,323 - aqt.helper - INFO - helper 140024125725632 Redirected: mirror.accum.se
+2026-12-07 19:40:24,423 - aqt.installer - INFO - installer 140357770709952 Finished installation of qtmultimedia-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 2.33989177
+2026-12-07 19:40:24,799 - aqt.installer - INFO - installer 140024125725632 Finished installation of qttranslations-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 0.65130829
+2026-12-07 19:40:25,365 - aqt.installer - INFO - installer 140303571581888 Finished installation of qtbase-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 3.27675382
+2026-12-07 19:40:26,623 - aqt.installer - INFO - installer 140486997265344 Finished installation of qtdeclarative-MacOS-MacOS_13-Clang-Android-Android_ANY-ARM64.7z in 4.52979125
+2026-12-07 19:40:26,707 - aqt.updater - INFO - updater 140131171621824 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake
+2026-12-07 19:40:26,708 - aqt.updater - INFO - updater 140131171621824 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths
+2026-12-07 19:40:26,708 - aqt.updater - INFO - updater 140131171621824 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qmake6
+2026-12-07 19:40:26,708 - aqt.updater - INFO - updater 140131171621824 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/qtpaths6
+2026-12-07 19:40:26,709 - aqt.updater - INFO - updater 140131171621824 Patching /home/olle/Qt/6.7.3/android_arm64_v8a/bin/target_qt.conf
+2026-12-07 19:40:26,710 - aqt.main - INFO - installer 140131171621824 Finished installation
+2026-12-07 19:40:26,710 - aqt.main - INFO - installer 140131171621824 Time elapsed: 5.24249013 second

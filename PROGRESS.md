@@ -1,0 +1,37 @@
+- Done: 
+  - `mediaviewer.h`: Added `mediaUrl`, `downloadBtn`, `rawMediaData`, and `downloadMedia()` slot; added `playbackStateChanged()` signal; fixed closing brace `};`.
+  - `mediaviewer.cpp`: Added download button to header bar, captured raw media bytes (`rawMediaData`) on network reply completion for images/GIFs and videos, implemented `downloadMedia()` via `QFileDialog::getSaveFileName`, and emitted `playbackStateChanged()` on play/pause/state changes.
+  - Optimization & Robustness: Enhanced `downloadMedia()` with comprehensive file open error handling, write validation, and user feedback via `QMessageBox`.
+  - Quality of Life (QoL) Enhancements:
+    - Added descriptive tooltips and keyboard shortcuts across `MediaFinder` main window (`Ctrl+F` / `/` for search, `Ctrl+R` / `F5` for refresh, `Ctrl+,` for settings, `Ctrl+B` for blacklist, `Ctrl+S` for saving/downloading).
+    - Added shortcut hint in download button tooltip (`Ctrl+S`).
+  - **Tag Widget Enhancement & Creator Extraction & e621 Fix:**
+    - Updated tag widget tooltips for both **e621** and **Rule34** to feature structured categorization with labels like `Creator:`, `Character:`, `Copyright:`, `Species:`, `Tags:`, and `Meta:`.
+    - Fixed e621 parsing (`parseE621`) and `formatStructuredTags` to properly process categorized e621 tag objects (artists, characters, copyrights, species, meta, etc.), extract source URLs (`sources` array or `source` string), and integrate with source-based artist extraction.
+  - MPRIS Fix:
+    - Added `playbackStateChanged` signal connection in `MprisPlayer` to broadcast `PropertiesChanged` signals over D-Bus when playback state changes.
+    - Fixed issue where playing/resuming via MPRIS failed to notify D-Bus clients and sync state correctly.
+  - GUI Polish & Shortcuts:
+    - Upgraded application stylesheet (`style.h`) with modern radial/linear gradients, vibrant accent borders, glowing focus states, sleek card aesthetics for thumbnails and list items, and polished hover/pressed feedback.
+  - **Cyberpunk Red Terminal Theme:**
+    - Implemented `CYBER_RED_TERMINAL_STYLESHEET` in `style.h` featuring deep void black background (`#000000`), neon red text (`#ff2a4d`), crimson accent borders (`#ff0033`), rich red-to-dark gradients, glowing red scrollbars and slider handles, and styled card frames.
+    - Updated `main.cpp` to use `CYBER_RED_TERMINAL_STYLESHEET` as the default application theme.
+  - **Animations & Page Transitions:**
+    - Implemented smooth page transition fade-in tweens (`animatePageTransition`) using `QGraphicsOpacityEffect` and `QPropertyAnimation` (OutCubic, 220ms) when switching between search results and media viewer.
+    - Implemented animated search loading terminal spinner (`loadingTimer`) cycling through cyberpunk frames (`[ / ]`, `[ — ]`, `[ \ ]`, `[ | ]`) during network queries.
+  - **Terminal UI Overhaul & Readability:**
+    - `style.h`: Updated `CYBER_RED_TERMINAL_STYLESHEET` with sharp `0px` corners, flat `#000000`/`#050001` panels, inverted `#ff0033`/`#000000` hover/checked/selected states, and dedicated styling for `terminalHeader`, `headerSysLabel`, `headerMetaLabel`, `promptLabel`, `shortcutBar`, `QDialog`, `QMessageBox`, `QGroupBox`, `QCheckBox`, and `QScrollArea`.
+    - `mediafinder.h` / `mediafinder.cpp`: Added `SYS // MEDIAFINDER [TTY0]` header bar with live `telemetryLabel` (`[ NET: R34/E621 | ITEMS: NN | HH:MM:SS ]`), 650ms blinking `>_` `promptLabel`, bottom `shortcutBar`, and `#0d0003` thumbnail placeholders.
+    - `mediafinder.cpp` / `mediaviewer.cpp`: Kept full, readable button/label names (`Search`, `Settings`, `Blacklist (N)`, `Previous`, `Next`, `Page N`, `Back`, `Download`, `Play`/`Pause`, `Mute`/`Unmute`, `Fit Window`, `Fit Width`, `Original (100%)`), widened default window to `1060x740`, and set `searchBar->setMinimumWidth(420)`.
+  - **Smoothing & Motion Blur:**
+    - `widgets.h`: Added 120Hz (`8ms`) exponential-smoothing (`lerp` `0.22`) wheel-scroll loop and velocity-driven `QGraphicsBlurEffect` (`PerformanceHint`, `blurRadius` up to `5.0`, disabled when idle) to `SmoothListWidget` and `SmoothScrollArea`.
+    - `mediafinder.cpp` / `mediaviewer.cpp`: Switched `suggestionList` to `SmoothListWidget` and image viewer `scrollArea` to `SmoothScrollArea`; lowered autocomplete debounce (`acTimer`) to `140ms`, added `Up`/`Down`/`Tab`/`Escape` navigation in `eventFilter`, and prevented popup flicker when already visible.
+    - `mediafinder.cpp` / `mediaviewer.cpp`: Updated `animatePageTransition` and added `fadeInWidget` to animate `QGraphicsBlurEffect::blurRadius` (`10.0 -> 0.0`, cleared on finish) on page transitions, autocomplete popups, and loaded images/GIFs.
+  - **Android Porting Support & Enhancements:**
+    - `CMakeLists.txt`: Added `if(ANDROID)` checks, switched to `qt_add_executable`, added `qt_add_android_deployment`, and conditionally excluded Linux DBus/MPRIS and libsodium on Android.
+    - `android/AndroidManifest.xml`: Created manifest with `INTERNET`, `READ_EXTERNAL_STORAGE`, and `WRITE_EXTERNAL_STORAGE` permissions and QtActivity bindings.
+    - `config.cpp`: Added `#if defined(Q_OS_ANDROID)` guard to `sodiumReady()` returning `false`, and updated `save()` & `setPassword()` to fall back to unencrypted plain JSON (`MODE_PLAIN`) when libsodium is unavailable.
+    - `mediaviewer.cpp`: Added Android-specific media downloading to `QStandardPaths::DownloadLocation`.
+    - `mediafinder.h` & `mediafinder.cpp`: Guarded MPRIS player includes and calls with `#if !defined(Q_OS_ANDROID)`.
+  - Build & Validation: Successfully compiled and verified the project (`build/mediafinder`).
+- Status: All tasks, terminal styling, smoothing/motion blur, and Android porting support completed successfully.
