@@ -34,6 +34,7 @@ jobs:
           target: 'desktop'
 
       - name: Set up Target Qt (Android)
+        id: qt-android
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.7.2'
@@ -43,7 +44,12 @@ jobs:
 
       - name: Build APK
         run: |
-          qt-cmake -S . -B build-android -DCMAKE_BUILD_TYPE=Release
+          ANDROID_NDK_PATH="${ANDROID_NDK_HOME:-$ANDROID_SDK_ROOT/ndk/26.1.10909125}"
+          qt-cmake -S . -B build-android \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_PATH/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24
           cmake --build build-android --target apk
 
       - name: Upload APK Artifact
