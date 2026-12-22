@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include <QGraphicsBlurEffect>
+#include <QLineEdit>
 #include <QListWidget>
 #include <QMouseEvent>
 #include <QScrollArea>
@@ -11,6 +12,52 @@
 #include <QStyle>
 #include <QTimer>
 #include <QWheelEvent>
+
+// Shows "Page N"; click it, type a number and press Enter to jump there.
+class PageBox : public QLineEdit {
+    Q_OBJECT
+public:
+    explicit PageBox(QWidget *parent = nullptr) : QLineEdit(parent) {
+        setAlignment(Qt::AlignCenter);
+        setFixedWidth(110);
+        setFocusPolicy(Qt::ClickFocus);
+        setContextMenuPolicy(Qt::NoContextMenu);
+        setToolTip("Click to jump to a page");
+        setAccessibleName("Page number");
+        setPage(1);
+        connect(this, &QLineEdit::returnPressed, this, [this] {
+            const int n = text().trimmed().toInt();   // 0 if not a number
+            clearFocus();
+            if (n > 0) emit jumpRequested(n);
+        });
+    }
+
+    void setPage(int n) {
+        number = n;
+        setText(QString("Page %1").arg(n));
+    }
+
+signals:
+    void jumpRequested(int page);
+
+protected:
+    void focusInEvent(QFocusEvent *event) override {
+        QLineEdit::focusInEvent(event);
+        setText(QString::number(number));
+        QTimer::singleShot(0, this, &QLineEdit::selectAll);   // after the click places the cursor
+    }
+    void focusOutEvent(QFocusEvent *event) override {
+        QLineEdit::focusOutEvent(event);
+        setPage(number);
+    }
+    void keyPressEvent(QKeyEvent *event) override {
+        if (event->key() == Qt::Key_Escape) clearFocus();
+        else QLineEdit::keyPressEvent(event);
+    }
+
+private:
+    int number = 1;
+};
 
 // Slider that jumps to the clicked position and keeps dragging from there.
 // (Calling the base press handler after jumping makes Qt apply a page-step

@@ -173,7 +173,7 @@ inline constexpr const char *DARK_STYLESHEET = R"(
         color: #94a3b8;
         font-size: 12px;
     }
-    QLabel#pageLabel {
+    QLineEdit#pageLabel {
         font-weight: 600;
         font-size: 13px;
         color: #f8fafc;
@@ -479,7 +479,7 @@ inline constexpr const char *CYBER_RED_TERMINAL_STYLESHEET = R"(
         font-size: 12px;
         font-weight: bold;
     }
-    QLabel#pageLabel {
+    QLineEdit#pageLabel {
         font-weight: bold;
         font-size: 13px;
         color: #ff2a4d;

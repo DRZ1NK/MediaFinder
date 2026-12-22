@@ -1,4 +1,5 @@
 #include "mediaviewer.h"
+#include "config.h"
 
 #include <QAudioOutput>
 #include <QBuffer>
@@ -6,6 +7,11 @@
 #include <QEvent>
 #include <QFileDialog>
 #include <QFile>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <memory>
 #include <QGraphicsBlurEffect>
 #include <QGraphicsOpacityEffect>
 #include <QGuiApplication>
@@ -57,7 +63,7 @@ namespace {
 } // namespace
 
 MediaViewer::MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAccessManager *nam,
-                         int apiType, QWidget *parent)
+                         int apiType, const QString &previewUrl, QWidget *parent)
 : QWidget(parent), mediaUrl(mediaUrl) {
     setFocusPolicy(Qt::StrongFocus);
     setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
@@ -85,6 +91,32 @@ MediaViewer::MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAcc
 
     headerBar->addWidget(backBtn);
     headerBar->addWidget(titleLabel, 1);
+    // Favorites live in the encrypted config file, matched by media URL.
+    auto indexOfThis = [url = mediaUrl.toString()] {
+        const QJsonArray &list = Config::instance().favorites;
+        for (int i = 0; i < list.size(); ++i)
+            if (list.at(i).toObject().value("url").toString() == url) return i;
+        return -1;
+    };
+    auto *favBtn = new QPushButton(indexOfThis() < 0 ? "Favorite" : "Unfavorite");
+    favBtn->setCursor(Qt::PointingHandCursor);
+    connect(favBtn, &QPushButton::clicked, this, [=, url = mediaUrl.toString()] {
+        Config &cfg = Config::instance();
+        const QJsonArray before = cfg.favorites;
+        const int i = indexOfThis();
+        if (i >= 0)
+            cfg.favorites.removeAt(i);
+        else
+            cfg.favorites.append(QJsonObject{{"url", url}, {"preview", previewUrl},
+                                             {"title", title}, {"api", apiType}});
+        if (!cfg.save()) {
+            cfg.favorites = before;
+            QMessageBox::warning(this, "Favorites", "Could not write " + Config::filePath());
+        }
+        favBtn->setText(indexOfThis() < 0 ? "Favorite" : "Unfavorite");
+    });
+
+    headerBar->addWidget(favBtn);
     headerBar->addWidget(downloadBtn);
 
     auto *headerCard = new QFrame;
@@ -123,7 +155,23 @@ void MediaViewer::goBack() {
 }
 
 void MediaViewer::downloadMedia() {
-    if (rawMediaData.isEmpty()) return;
+    if (rawMediaData.isEmpty()) {
+        if (!mediaNam) return;   // image still loading
+        downloadBtn->setEnabled(false);
+        downloadBtn->setText("Downloading…");
+        auto *r = mediaNam->get(mediaRequest);
+        connect(r, &QNetworkReply::finished, this, [this, r] {
+            r->deleteLater();
+            downloadBtn->setEnabled(true);
+            downloadBtn->setText("Download");
+            if (r->error() == QNetworkReply::NoError) rawMediaData = r->readAll();
+            if (rawMediaData.isEmpty())
+                QMessageBox::warning(this, "Save Error", "Download failed:\n" + r->errorString());
+            else
+                downloadMedia();
+        });
+        return;
+    }
     QString defaultName = mediaUrl.fileName();
     if (defaultName.isEmpty()) defaultName = "media_download";
 
@@ -325,7 +373,7 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
     volumeSlider->setFixedWidth(100);
     volumeSlider->setToolTip("Volume");
 
-    auto *statusLbl = new QLabel("Downloading…");
+    auto *statusLbl = new QLabel("Buffering…");
     statusLbl->setObjectName("statusLabel");
     statusLbl->setWordWrap(true);
 
@@ -415,45 +463,128 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
                     statusLbl->setText("Playback error: " + message);
                 });
 
-        QNetworkRequest req(videoUrl);
-        if (apiType == 0) {
-            applyBrowserHeaders(req);
-        } else {
-            applyE621UserAgent(req);
+        // Stream straight from the URL so playback starts while the file is still arriving.
+    // The Download button fetches its own copy when asked (see downloadMedia).
+    mediaNam = nam;
+    mediaRequest = QNetworkRequest(videoUrl);
+    if (apiType == 0) {
+        applyBrowserHeaders(mediaRequest);
+    } else {
+        applyE621UserAgent(mediaRequest);
+    }
+    mediaRequest.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
+    // Download the whole file in the background and play from that copy as it
+    // grows, so skipping around needs no network once it is complete.
+    QNetworkReply *full = nam->get(mediaRequest);
+    fullReply = full;
+    downloadBtn->setEnabled(false);   // re-enabled when the copy is ready
+    auto start = [this, videoUrl] {
+        if (player->source().isEmpty()) {
+            player->setSource(streamThroughApp(videoUrl));
+            player->play();
         }
-        req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
+    };
+    connect(full, &QNetworkReply::metaDataChanged, this, [this, full, start] {
+        const int code = full->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (code != 200) return;
+        fullSize = full->header(QNetworkRequest::ContentLengthHeader).toLongLong();
+        start();
+    });
+    connect(full, &QNetworkReply::readyRead, this, [this, full] { videoData += full->readAll(); });
+    connect(full, &QNetworkReply::downloadProgress, this, [this, statusLbl](qint64 got, qint64 total) {
+        if (total > 0 && got < total)
+            statusLbl->setText(QString("Downloading in background… %1%").arg(got * 100 / total));
+    });
+    connect(full, &QNetworkReply::finished, this, [this, full, start, statusLbl] {
+        full->deleteLater();
+        downloadBtn->setEnabled(true);
+        if (full->error() != QNetworkReply::NoError) {
+            statusLbl->setText("Download error: " + full->errorString());
+        } else {
+            videoData += full->readAll();
+            fullSize = videoData.size();
+            rawMediaData = videoData;   // shared, not a second copy
+            statusLbl->setText("Fully downloaded");
+        }
+        start();
+    });
+    // Viewer closed: stop downloading.
+    connect(this, &QObject::destroyed, full, [full] { full->disconnect(); full->abort(); full->deleteLater(); });
+}
 
-        auto *videoBuf = new QBuffer(this);
-        videoBuf->open(QIODevice::ReadWrite);
-        auto *videoReply = nam->get(req);
+// The player cannot send our headers itself, so it reads from a local address and
+// each of its requests is forwarded to the site as the bytes arrive.
+QUrl MediaViewer::streamThroughApp(const QUrl &url) {
+    auto *server = new QTcpServer(this);
+    if (!server->listen(QHostAddress::LocalHost)) return url;
 
-        connect(videoReply, &QNetworkReply::downloadProgress, this,
-                [statusLbl](qint64 got, qint64 total) {
-                    if (total > 0) {
-                        const int pct = static_cast<int>(got * 100 / total);
-                        statusLbl->setText(QString("Downloading… %1%").arg(pct));
-                    } else {
-                        statusLbl->setText(QString("Downloading… %1 MB")
-                        .arg(got / (1024.0 * 1024.0), 0, 'f', 1));
+    connect(server, &QTcpServer::newConnection, this, [this, server] {
+        QTcpSocket *sock = server->nextPendingConnection();
+        connect(sock, &QTcpSocket::disconnected, sock, &QObject::deleteLater);
+        connect(sock, &QTcpSocket::readyRead, sock, [this, sock] {
+            if (sock->property("started").toBool() || !sock->peek(16384).contains("\r\n\r\n")) return;
+            sock->setProperty("started", true);
+
+            QNetworkRequest req = mediaRequest;
+            req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
+            req.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
+            req.setRawHeader("Accept-Encoding", "identity");
+            const QList<QByteArray> lines = sock->readAll().split('\n');
+            for (const QByteArray &line : lines)
+                if (line.toLower().startsWith("range:")) req.setRawHeader("Range", line.mid(6).trimmed());
+
+            // Serve from the background copy unless the player wants a part far ahead of it.
+            const QByteArray range = req.rawHeader("Range");   // "bytes=123-"
+            const qint64 from = range.mid(6, range.indexOf('-') - 6).toLongLong();
+            const bool haveAll = !rawMediaData.isEmpty();
+            if (fullSize > 0 && from < fullSize && (haveAll || (fullReply && from <= videoData.size() + 2000000))) {
+                sock->write("HTTP/1.1 206 Partial Content\r\nConnection: close\r\nAccept-Ranges: bytes\r\n"
+                            "Content-Length: " + QByteArray::number(fullSize - from) +
+                            "\r\nContent-Range: bytes " + QByteArray::number(from) + "-" +
+                            QByteArray::number(fullSize - 1) + "/" + QByteArray::number(fullSize) + "\r\n\r\n");
+                auto pos = std::make_shared<qint64>(from);
+                auto pump = [this, sock, pos] {
+                    while (*pos < videoData.size() && sock->bytesToWrite() < 1000000) {
+                        const QByteArray chunk = videoData.mid(*pos, 262144);
+                        sock->write(chunk);
+                        *pos += chunk.size();
                     }
-                });
+                    if (*pos >= fullSize || (!fullReply && *pos >= videoData.size())) sock->disconnectFromHost();
+                };
+                connect(sock, &QTcpSocket::bytesWritten, sock, pump);
+                if (fullReply) {
+                    connect(fullReply, &QNetworkReply::readyRead, sock, pump);
+                    connect(fullReply, &QNetworkReply::finished, sock, pump);
+                }
+                pump();
+                return;
+            }
 
-        connect(videoReply, &QNetworkReply::finished, this,
-                [this, videoReply, videoBuf, statusLbl]() {
-                    videoReply->deleteLater();
-                    if (videoReply->error() != QNetworkReply::NoError) {
-                        statusLbl->setText("Download error: " + videoReply->errorString());
-                        return;
-                    }
-                    rawMediaData = videoReply->readAll();
-                    videoBuf->write(rawMediaData);
-                    videoBuf->seek(0);
-                    player->setSourceDevice(videoBuf);
-                    player->play();
-                    statusLbl->setText("Playing");
-                    setFocus();
-                });
-                                   }
+            QNetworkReply *r = mediaNam->get(req);
+            auto sendHead = [sock, r] {
+                const int code = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+                if (sock->property("head").toBool() || code == 0 || (code >= 300 && code < 400)) return;
+                sock->setProperty("head", true);
+                QByteArray head = "HTTP/1.1 " + QByteArray::number(code) + " OK\r\nConnection: close\r\n";
+                for (const char *name : {"Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"})
+                    if (r->hasRawHeader(name)) head += QByteArray(name) + ": " + r->rawHeader(name) + "\r\n";
+                sock->write(head + "\r\n");
+            };
+            connect(r, &QNetworkReply::readyRead, sock, [sock, r, sendHead] {
+                sendHead();
+                sock->write(r->readAll());
+            });
+            connect(r, &QNetworkReply::finished, sock, [sock, r, sendHead] {
+                sendHead();
+                sock->write(r->readAll());
+                sock->disconnectFromHost();
+            });
+            // Player closed the connection (seek or Back): stop downloading.
+            connect(sock, &QObject::destroyed, r, [r] { r->disconnect(); r->abort(); r->deleteLater(); });
+        });
+    });
+    return QUrl(QString("http://127.0.0.1:%1/%2").arg(server->serverPort()).arg(url.fileName()));
+}
 
                                    void MediaViewer::setupImageViewer(const QUrl &imageUrl, QNetworkAccessManager *nam,
                                                                       int apiType, QVBoxLayout *layout) {
@@ -563,10 +694,8 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
                                                                       QSize MediaViewer::computeTargetSize(const QSize &nativeSize, const QSize &viewportSize) const {
                                                                           if (zoomMode == OriginalSize || nativeSize.isEmpty()) return nativeSize;
                                                                           if (zoomMode == FitWidth) {
-                                                                              const int horizontalPad = 48;
-                                                                              const int targetW = qMax(50, viewportSize.width() - horizontalPad);
-                                                                              const int targetH = qRound(nativeSize.height() * (double(targetW) / nativeSize.width()));
-                                                                              return QSize(targetW, targetH);
+                                                                              // Full window height, fixed width (stretches the picture to that shape).
+            return nativeSize.scaled(qMin(900, viewportSize.width()), 1000000, Qt::KeepAspectRatio);
                                                                           }
                                                                           const QSize paddedViewport = viewportSize - QSize(32, 32);
                                                                           return nativeSize.scaled(paddedViewport.expandedTo(QSize(50, 50)), Qt::KeepAspectRatio);
@@ -589,13 +718,12 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
                                                                           const QSize avail = scrollArea->viewport()->size();
                                                                           if (avail.width() <= 0 || avail.height() <= 0) return;
 
-                                                                          const int vPad = (zoomMode == FitWidth) ? 32 : 0;
 
                                                                           if (movie) {
                                                                               const QSize target = computeTargetSize(nativeGifSize, avail);
                                                                               movie->setScaledSize(target);
                                                                               if (zoomMode != FitWindow)
-                                                                                  imageLabel->resize(target.width(), target.height() + vPad);
+                                                                                  imageLabel->resize(target);
                                                                               return;
                                                                           }
 
@@ -607,9 +735,10 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
                                                                               imageLabel->resize(fullPixmap.size());
                                                                           } else {
                                                                               const QPixmap scaled =
-                                                                              fullPixmap.scaled(target, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                                                                              fullPixmap.scaled(target, zoomMode == FitWidth ? Qt::IgnoreAspectRatio : Qt::KeepAspectRatio,
+                              Qt::SmoothTransformation);
                                                                               imageLabel->setPixmap(scaled);
                                                                               if (zoomMode != FitWindow)
-                                                                                  imageLabel->resize(scaled.width(), scaled.height() + vPad);
+                                                                                  imageLabel->resize(scaled.size());
                                                                           }
                                                                       }

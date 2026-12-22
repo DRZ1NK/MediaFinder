@@ -30,6 +30,7 @@
 #include <QStandardPaths>
 #include <QStackedWidget>
 #include <QShortcut>
+#include <QDialog>
 #include <QTime>
 #include <QTimer>
 #include <QUrl>
@@ -428,8 +429,8 @@ MediaFinder::MediaFinder() {
     prevBtn->setToolTip("Previous page (Left arrow)");
     nextBtn->setToolTip("Next page (Right arrow)");
 
-    pageLabel = new QLabel("Page 1");
-    pageLabel->setObjectName("pageLabel");
+    pageBox = new PageBox;
+    pageBox->setObjectName("pageLabel");
 
     status = new QLabel("Ready");
     status->setObjectName("statusLabel");
@@ -462,6 +463,10 @@ MediaFinder::MediaFinder() {
     top->addWidget(promptLabel);
     top->addWidget(searchBar, 1);
     top->addWidget(searchBtn);
+    favoritesBtn = new QPushButton("Favorites");
+    favoritesBtn->setCursor(Qt::PointingHandCursor);
+    connect(favoritesBtn, &QPushButton::clicked, this, &MediaFinder::openFavorites);
+    top->addWidget(favoritesBtn);
     top->addWidget(blacklistBtn);
     top->addWidget(settingsBtn);
 
@@ -473,7 +478,7 @@ MediaFinder::MediaFinder() {
     nav->setSpacing(12);
     nav->addWidget(status, 1);
     nav->addWidget(prevBtn);
-    nav->addWidget(pageLabel);
+    nav->addWidget(pageBox);
     nav->addWidget(nextBtn);
 
     auto *navCard = new QFrame;
@@ -516,13 +521,24 @@ MediaFinder::MediaFinder() {
     connect(prevBtn, &QPushButton::clicked, this, [this] { load(page - 1, query, activeApi); });
     connect(nextBtn, &QPushButton::clicked, this, [this] { load(page + 1, query, activeApi); });
 
+    connect(pageBox, &PageBox::jumpRequested, this, &MediaFinder::jumpTo);
+
+    walkTimer = new QTimer(this);
+    walkTimer->setSingleShot(true);
+    walkTimer->setInterval(600);   // stay under the sites' rate limits
+    connect(walkTimer, &QTimer::timeout, this, [this] { load(page + 1, query, activeApi); });
+
+    cancelJumpSc = new QShortcut(QKeySequence(Qt::Key_Escape), this);
+    cancelJumpSc->setEnabled(false);   // only while walking, so Escape works elsewhere
+    connect(cancelJumpSc, &QShortcut::activated, this, &MediaFinder::cancelJump);
+
     connect(results, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem *it) {
         const QString urlStr = it->data(Qt::UserRole).toString();
         if (urlStr.isEmpty()) {
             status->setText("This post has no media URL (it may be hidden or deleted).");
             return;
         }
-        openInlineViewer(QUrl(urlStr), it->text());
+        openInlineViewer(QUrl(urlStr), it->text(), it->data(Qt::UserRole + 1).toString(), activeApi);
     });
 
     loadingTimer = new QTimer(this);
@@ -532,6 +548,7 @@ MediaFinder::MediaFinder() {
             loadingTimer->stop();
             return;
         }
+        if (jumpTarget >= 0) return;   // keep the jump progress text visible
         const char *spinners[] = {
             "[ / ] Loading query data…",
             "[ — ] Loading query data…",
@@ -628,11 +645,11 @@ void MediaFinder::updateTelemetry() {
     telemetryLabel->setText(QString("[ NET: %1 | ITEMS: %2 | %3 ]").arg(net, items, clock));
 }
 
-void MediaFinder::openInlineViewer(const QUrl &url, const QString &title) {
+void MediaFinder::openInlineViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api) {
     closeInlineViewer();
     suggestionList->hide();
 
-    activeViewer = new MediaViewer(url, title, &nam, activeApi, this);
+    activeViewer = new MediaViewer(url, title, &nam, api, previewUrl, this);
     connect(activeViewer, &MediaViewer::backRequested, this, &MediaFinder::closeInlineViewer);
 #if !defined(Q_OS_ANDROID)
     connect(activeViewer, &MediaViewer::playbackStarted, this, [this]() {
@@ -837,6 +854,7 @@ void MediaFinder::fetchAutocomplete() {
 // ------------------------------------------------------------ search / paging
 
 void MediaFinder::newSearch() {
+    cancelJump();
     closeInlineViewer();
     // Stop any pending suggestion popup from appearing after the search starts.
     acTimer->stop();
@@ -879,7 +897,10 @@ void MediaFinder::load(int p, const QString &tags, int api, bool refresh) {
     loading = true;
     loadingFrame = 0;
     if (loadingTimer) loadingTimer->start();
-    status->setText("Loading…");
+    status->setText(jumpTarget >= 0
+        ? QString("Jumping to page %1… at page %2 (Esc to cancel)").arg(jumpTarget + 1).arg(pendingPage + 1)
+        : QStringLiteral("Loading…"));
+    walkTimer->stop();
     setNav(hasNext);   // loading == true, so both buttons are disabled
 
     assemble();        // may finish immediately if everything is cached
@@ -1012,6 +1033,12 @@ void MediaFinder::assemble() {
 // Commits the assembled page. State only changes here, on success, so a failed
 // request never leaves the page counter out of sync with what is on screen.
 void MediaFinder::finishAssembly(const Cursor &end, bool nextAvailable) {
+    // A direct jump that lands beyond the last result: stay where we are.
+    if (!pendingFresh && pendingPage > page + 1 && assembled.isEmpty() && assembledHidden == 0) {
+        fail(QString("Page %1 is past the end.").arg(pendingPage + 1));
+        return;
+    }
+
     QList<Cursor> starts = pendingFresh ? QList<Cursor>{Cursor()} : pageStarts;
 
     page = pendingPage;
@@ -1032,8 +1059,53 @@ void MediaFinder::finishAssembly(const Cursor &end, bool nextAvailable) {
     loading = false;
     if (loadingTimer) loadingTimer->stop();
 
+    pageBox->setPage(page + 1);
+    if (page < jumpTarget && hasNext) {
+        loading = true;   // keeps the buttons disabled between steps
+        walkTimer->start();
+        return;
+    }
+    jumpTarget = -1;
+    cancelJumpSc->setEnabled(false);
     showPage();
-    pageLabel->setText(QString("Page %1").arg(page + 1));
+    setNav(hasNext);
+}
+
+// Without a blacklist, page N is simply API page N. With one, where a page starts
+// depends on every page before it, so unseen pages are read one by one.
+void MediaFinder::jumpTo(int pageNumber) {
+    int target = pageNumber - 1;
+    if (loading || !haveResults || target == page) return;
+
+    if (!blacklist.enabled()) {
+        if (activeApi == 0 && currentTotal > 0)
+            target = qMin(target, (currentTotal - 1) / PAGE_SIZE);
+        pageStarts.clear();
+        for (int i = 0; i <= target && i <= 100000; ++i) pageStarts.append(Cursor{i, 0});
+        load(qMin(target, 100000), query, activeApi);
+    } else if (target < pageStarts.size()) {
+        load(target, query, activeApi);
+    } else {
+        jumpTarget = target;
+        cancelJumpSc->setEnabled(true);
+        load(pageStarts.size() - 1, query, activeApi);
+    }
+}
+
+void MediaFinder::cancelJump() {
+    if (jumpTarget < 0) return;
+    if (reply) {
+        reply->disconnect(this);
+        reply->abort();
+        reply->deleteLater();
+        reply = nullptr;
+    }
+    walkTimer->stop();
+    loading = false;
+    loadingTimer->stop();
+    jumpTarget = -1;
+    cancelJumpSc->setEnabled(false);
+    showPage();   // the last page that finished loading
     setNav(hasNext);
 }
 
@@ -1060,6 +1132,7 @@ void MediaFinder::showPage() {
         item->setTextAlignment(Qt::AlignCenter);
         item->setToolTip(m.tooltip);
         item->setData(Qt::UserRole, m.fileUrl);
+        item->setData(Qt::UserRole + 1, m.previewUrl);
         results->addItem(item);
 
         fetchThumbnail(m.previewUrl, item, activeApi);
@@ -1096,11 +1169,63 @@ void MediaFinder::updateBlacklistButton() {
 void MediaFinder::openBlacklistDialog() {
     BlacklistDialog dlg(blacklist, this);
     if (dlg.exec() == QDialog::Accepted) {
+        cancelJump();
         updateBlacklistButton();
         // Rebuild the current page with the new rules. Raw pages are cached, so
         // hidden posts are replaced right away without downloading again.
         if (haveResults) load(page, query, activeApi);
     }
+}
+
+// Saved posts, newest first. Double-click opens one in the normal viewer.
+void MediaFinder::openFavorites() {
+    QDialog dlg(this);
+    dlg.setWindowTitle("Favorites");
+    dlg.resize(900, 640);
+
+    auto *list = new QListWidget;
+    list->setViewMode(QListView::IconMode);
+    list->setIconSize(THUMB_SIZE);
+    list->setGridSize(QSize(THUMB_SIZE.width() + 24, THUMB_SIZE.height() + 38));
+    list->setResizeMode(QListView::Adjust);
+    list->setMovement(QListView::Static);
+
+    auto *layout = new QVBoxLayout(&dlg);
+    const QJsonArray favorites = Config::instance().favorites;
+    if (favorites.isEmpty())
+        layout->addWidget(new QLabel("No favorites yet. Open an image or video and press Favorite."));
+    layout->addWidget(list);
+
+    QPixmap placeholder(THUMB_SIZE);
+    placeholder.fill(QColor("#0d0003"));
+    for (int i = favorites.size() - 1; i >= 0; --i) {
+        const QJsonObject f = favorites.at(i).toObject();
+        auto *item = new QListWidgetItem(QIcon(placeholder), f.value("title").toString(), list);
+        item->setData(Qt::UserRole, f);
+
+        const QString preview = f.value("preview").toString();
+        if (preview.isEmpty()) continue;
+        QNetworkRequest req{QUrl(preview)};
+        if (f.value("api").toInt() == 0) applyBrowserHeaders(req);
+        else applyE621UserAgent(req);
+        req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
+        QNetworkReply *r = nam.get(req);
+        connect(r, &QNetworkReply::finished, r, &QObject::deleteLater);
+        connect(r, &QNetworkReply::finished, list, [r, item] {   // dropped if the window closes
+            QPixmap pix;
+            if (pix.loadFromData(r->readAll()))
+                item->setIcon(QIcon(pix.scaled(THUMB_SIZE, Qt::KeepAspectRatio, Qt::SmoothTransformation)));
+        });
+    }
+
+    QJsonObject chosen;
+    connect(list, &QListWidget::itemDoubleClicked, &dlg, [&](QListWidgetItem *item) {
+        chosen = item->data(Qt::UserRole).toJsonObject();
+        dlg.accept();
+    });
+    if (dlg.exec() == QDialog::Accepted)
+        openInlineViewer(QUrl(chosen.value("url").toString()), chosen.value("title").toString(),
+                         chosen.value("preview").toString(), chosen.value("api").toInt());
 }
 
 void MediaFinder::openSettings() {
@@ -1111,6 +1236,11 @@ void MediaFinder::openSettings() {
 void MediaFinder::fail(const QString &msg) {
     loading = false;
     if (loadingTimer) loadingTimer->stop();
+    if (jumpTarget >= 0) {
+        jumpTarget = -1;
+        cancelJumpSc->setEnabled(false);
+        showPage();   // the list still shows the page from before the jump
+    }
     status->setText("Error: " + msg);
     setNav(hasNext);   // restore buttons to match the page that is still on screen
 }
@@ -1119,6 +1249,7 @@ void MediaFinder::setNav(bool hasNextPage) {
     const bool idle = !loading;
     prevBtn->setEnabled(idle && page > 0);
     nextBtn->setEnabled(idle && hasNextPage);
+    pageBox->setEnabled(idle && haveResults && (page > 0 || hasNextPage));
 }
 
 // ------------------------------------------------------------------ thumbnails

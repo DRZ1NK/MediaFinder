@@ -1,5 +1,9 @@
 #pragma once
 
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QPointer>
+
 #include <QPixmap>
 #include <QSize>
 #include <QUrl>
@@ -26,7 +30,7 @@ public:
     enum ZoomMode { FitWindow, FitWidth, OriginalSize };
 
     MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAccessManager *nam,
-                int apiType, QWidget *parent = nullptr);
+                int apiType, const QString &previewUrl = QString(), QWidget *parent = nullptr);
     ~MediaViewer() override;
 
     void togglePlayPause();
@@ -54,6 +58,7 @@ private:
     void downloadMedia();
     void setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *nam, int apiType,
                           QVBoxLayout *layout);
+    QUrl streamThroughApp(const QUrl &url);
     void setupImageViewer(const QUrl &imageUrl, QNetworkAccessManager *nam, int apiType,
                           QVBoxLayout *layout);
     void setZoomMode(ZoomMode mode);
@@ -77,6 +82,11 @@ private:
     QMovie *movie = nullptr;
     QSize nativeGifSize;
     QByteArray rawMediaData;
+    QNetworkAccessManager *mediaNam = nullptr;   // set for videos only
+    QNetworkRequest mediaRequest;
+    QPointer<QNetworkReply> fullReply;   // background download of a video
+    QByteArray videoData;                // what it has delivered so far
+    qint64 fullSize = -1;
 
     QMediaPlayer *player = nullptr;
     QAudioOutput *audioOutput = nullptr;

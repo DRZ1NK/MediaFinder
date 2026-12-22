@@ -18,6 +18,8 @@ class MediaViewer;
 class QComboBox;
 class QEvent;
 class QLabel;
+class PageBox;
+class QShortcut;
 class QLineEdit;
 class QListWidget;
 class QListWidgetItem;
@@ -72,9 +74,12 @@ private:
     void showPage();                                        // draws the committed page
     void fail(const QString &msg);
     void setNav(bool hasNextPage);
+    void jumpTo(int pageNumber);                            // 1-based, from the page box
+    void cancelJump();
 
     // inline viewer
-    void openInlineViewer(const QUrl &url, const QString &title);
+    void openInlineViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api);
+    void openFavorites();
     void closeInlineViewer();
 
     // blacklist
@@ -104,14 +109,18 @@ private:
     QLineEdit *searchBar;
     QListWidget *suggestionList;
     QTimer *acTimer = nullptr;
-    QPushButton *searchBtn, *prevBtn, *nextBtn, *blacklistBtn, *settingsBtn;
+    QPushButton *searchBtn, *prevBtn, *nextBtn, *blacklistBtn, *settingsBtn, *favoritesBtn;
     QStackedWidget *rootStack;
     QWidget *searchPageWidget;
     SmoothListWidget *results;
     MediaViewer *activeViewer = nullptr;
     QSize savedWindowSize;
     bool viewerExpanded = false;
-    QLabel *pageLabel, *status;
+    PageBox *pageBox;
+    QLabel *status;
+    QTimer *walkTimer = nullptr;       // pause between pages while walking to a far page
+    QShortcut *cancelJumpSc = nullptr;
+    int jumpTarget = -1;               // 0-based page being walked to, -1 = none
     QLabel *promptLabel = nullptr;
     QLabel *telemetryLabel = nullptr;
     QTimer *clockTimer = nullptr;

@@ -258,6 +258,7 @@ Config::LoadResult Config::load(const QString &password) {
     e621ApiKey = e6.value("api_key").toString().trimmed();
     blacklistText = bl.value("text").toString();
     blacklistEnabled = bl.value("enabled").toBool(true);
+    favorites = o.value("favorites").toArray();
     return LoadResult::Ok;
 }
 
@@ -269,6 +270,7 @@ bool Config::save() const {
         {"rule34", QJsonObject{{"user_id", r34UserId}, {"api_key", r34ApiKey}}},
         {"e621", QJsonObject{{"username", e621User}, {"api_key", e621ApiKey}}},
         {"blacklist", QJsonObject{{"enabled", blacklistEnabled}, {"text", blacklistText}}},
+        {"favorites", favorites},
     };
     QByteArray plain = QJsonDocument(obj).toJson(QJsonDocument::Compact);
 

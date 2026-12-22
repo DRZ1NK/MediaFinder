@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QByteArray>
+#include <QJsonArray>
 #include <QString>
 
 // All user settings live in ONE file, config.dat: account credentials and the
@@ -52,6 +53,8 @@ public:
 
     QString blacklistText;
     bool blacklistEnabled = true;
+
+    QJsonArray favorites;   // objects: url, preview, title, api
 
 private:
     bool ensureAutoKey(QByteArray &outKey) const;
