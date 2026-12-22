@@ -75,11 +75,12 @@ private:
     void fail(const QString &msg);
     void setNav(bool hasNextPage);
     void jumpTo(int pageNumber);                            // 1-based, from the page box
-    void cancelJump();
 
     // inline viewer
     void openInlineViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api);
     void openFavorites();
+    void closeFavorites();
+    void showListPage(QWidget *target, QListWidget *list, int scroll);
     void closeInlineViewer();
 
     // blacklist
@@ -112,15 +113,16 @@ private:
     QPushButton *searchBtn, *prevBtn, *nextBtn, *blacklistBtn, *settingsBtn, *favoritesBtn;
     QStackedWidget *rootStack;
     QWidget *searchPageWidget;
+    QWidget *favoritesPage = nullptr;
+    QListWidget *favoritesList = nullptr;
+    bool viewerFromFavorites = false;
+    int resultsScroll = 0, favoritesScroll = 0;
     SmoothListWidget *results;
     MediaViewer *activeViewer = nullptr;
     QSize savedWindowSize;
     bool viewerExpanded = false;
     PageBox *pageBox;
     QLabel *status;
-    QTimer *walkTimer = nullptr;       // pause between pages while walking to a far page
-    QShortcut *cancelJumpSc = nullptr;
-    int jumpTarget = -1;               // 0-based page being walked to, -1 = none
     QLabel *promptLabel = nullptr;
     QLabel *telemetryLabel = nullptr;
     QTimer *clockTimer = nullptr;
