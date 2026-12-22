@@ -1,9 +1,14 @@
 #include "mediaviewer.h"
 #include "config.h"
+#include <QAbstractNetworkCache>
 
 #include <QAudioOutput>
 #include <QBuffer>
 #include <QClipboard>
+#include <QCryptographicHash>
+#include <QDir>
+#include <QFileInfo>
+#include <QSaveFile>
 #include <QEvent>
 #include <QFileDialog>
 #include <QFile>
@@ -60,6 +65,19 @@ namespace {
     }
     constexpr const char *kAudioVolumeKey = "video/audioVolume";
     constexpr const char *kAudioMutedKey  = "video/audioMuted";
+
+    // Offline copy of a favorite, named by a hash of its URL.
+    QString favoritePath(const QUrl &url) {
+        return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/favorites/"
+            + QCryptographicHash::hash(url.toEncoded(), QCryptographicHash::Sha1).toHex()
+            + ".enc";
+    }
+
+    bool isFavorite(const QUrl &url) {
+        for (const auto &f : std::as_const(Config::instance().favorites))
+            if (f.toObject().value("url").toString() == url.toString()) return true;
+        return false;
+    }
 } // namespace
 
 MediaViewer::MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAccessManager *nam,
@@ -114,6 +132,7 @@ MediaViewer::MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAcc
             QMessageBox::warning(this, "Favorites", "Could not write " + Config::filePath());
         }
         favBtn->setText(indexOfThis() < 0 ? "Favorite" : "Unfavorite");
+        saveFavorite();
     });
 
     headerBar->addWidget(favBtn);
@@ -124,6 +143,11 @@ MediaViewer::MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAcc
     headerCard->setLayout(headerBar);
     layout->addWidget(headerCard);
 
+    mediaCache = nam->cache();
+    // A saved favorite is decrypted into memory only; if unreadable, it is fetched again.
+    QFile saved(favoritePath(mediaUrl));
+    if (saved.open(QIODevice::ReadOnly))
+        rawMediaData = Config::instance().unseal(saved.readAll());
     if (isVideoUrl(mediaUrl)) {
         setupVideoPlayer(mediaUrl, nam, apiType, layout);
     } else {
@@ -139,7 +163,37 @@ MediaViewer::~MediaViewer() {
         imageReply = nullptr;
     }
     if (movie) movie->stop();
-    if (player) player->stop();
+    if (player) {
+        player->stop();
+        player->setSource(QUrl());
+    }
+    // Stop the download and local stream now, while the data they read still exists.
+    if (fullReply) {
+        fullReply->disconnect();
+        fullReply->abort();
+        fullReply->deleteLater();
+    }
+    qDeleteAll(findChildren<QTcpServer *>(Qt::FindDirectChildrenOnly));
+    // Removed on close, not on click, so the open viewer can still use the file.
+    if (!isFavorite(mediaUrl)) QFile::remove(favoritePath(mediaUrl));
+}
+
+// Does nothing until the media has fully arrived; called again when it has.
+void MediaViewer::saveFavorite() {
+#if !defined(Q_OS_ANDROID)   // no libsodium there, so no offline copies
+    if (!isFavorite(mediaUrl)) return;
+    if (mediaCache) mediaCache->remove(mediaUrl);   // drop the unencrypted cached copy
+    const QString path = favoritePath(mediaUrl);
+    if (rawMediaData.isEmpty() || Config::instance().unseal([&path] {
+            QFile f(path);
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+        }()) == rawMediaData) return;
+    const QByteArray sealed = Config::instance().seal(rawMediaData);
+    QDir().mkpath(QFileInfo(path).path());
+    QSaveFile file(path);   // never leaves a half-written copy
+    if (!file.open(QIODevice::WriteOnly) || sealed.isEmpty() || file.write(sealed) != sealed.size() || !file.commit())
+        QMessageBox::warning(this, "Favorites", "Could not save an offline copy:\n" + file.errorString());
+#endif
 }
 
 void MediaViewer::goBack() {
@@ -473,6 +527,13 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
         applyE621UserAgent(mediaRequest);
     }
     mediaRequest.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
+    if (!rawMediaData.isEmpty()) {   // saved favorite: play it from memory
+        videoData = rawMediaData;
+        fullSize = videoData.size();
+        player->setSource(streamThroughApp(videoUrl));
+        player->play();
+        return;
+    }
     // Download the whole file in the background and play from that copy as it
     // grows, so skipping around needs no network once it is complete.
     QNetworkReply *full = nam->get(mediaRequest);
@@ -505,6 +566,7 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
             fullSize = videoData.size();
             rawMediaData = videoData;   // shared, not a second copy
             statusLbl->setText("Fully downloaded");
+            saveFavorite();
         }
         start();
     });
@@ -624,6 +686,11 @@ QUrl MediaViewer::streamThroughApp(const QUrl &url) {
                                            layout->addLayout(topBar);
                                            layout->addWidget(scrollArea, 1);
 
+    if (!rawMediaData.isEmpty()) {   // saved favorite
+        QTimer::singleShot(0, this, [this] { showImage(rawMediaData); });
+        return;
+    }
+
                                            QNetworkRequest req(imageUrl);
                                            if (apiType == 0) {
                                                applyBrowserHeaders(req);
@@ -635,7 +702,7 @@ QUrl MediaViewer::streamThroughApp(const QUrl &url) {
                                            imageReply = nam->get(req);
                                            imageReply->setParent(this);
 
-                                           connect(imageReply, &QNetworkReply::finished, this, [this, imageUrl]() {
+                                           connect(imageReply, &QNetworkReply::finished, this, [this]() {
                                                QNetworkReply *reply = imageReply;
                                                imageReply = nullptr;
                                                if (!reply) return;
@@ -646,9 +713,14 @@ QUrl MediaViewer::streamThroughApp(const QUrl &url) {
                                                    return;
                                                }
 
-                                               const QByteArray data = reply->readAll();
-                                               rawMediaData = data;
-                                               if (imageUrl.path().endsWith(".gif", Qt::CaseInsensitive)) {
+    showImage(reply->readAll());
+    });
+}
+
+void MediaViewer::showImage(const QByteArray &data) {
+    rawMediaData = data;
+                                               saveFavorite();
+                                               if (mediaUrl.path().endsWith(".gif", Qt::CaseInsensitive)) {
                                                    gifBuffer = new QBuffer(this);
                                                    gifBuffer->setData(data);
                                                    gifBuffer->open(QIODevice::ReadOnly);
@@ -680,8 +752,7 @@ QUrl MediaViewer::streamThroughApp(const QUrl &url) {
                                                else
                                                    updateImageDisplay();
                                                fadeInWidget(imageLabel);
-                                           });
-                                                                      }
+}
 
                                                                       void MediaViewer::setZoomMode(ZoomMode mode) {
                                                                           zoomMode = mode;
