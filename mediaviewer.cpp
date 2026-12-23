@@ -68,7 +68,7 @@ namespace {
 
     // Offline copy of a favorite, named by a hash of its URL.
     QString favoritePath(const QUrl &url) {
-        return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/favorites/"
+        return Config::dir() + "/favorites/"
             + QCryptographicHash::hash(url.toEncoded(), QCryptographicHash::Sha1).toHex()
             + ".enc";
     }
