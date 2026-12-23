@@ -163,17 +163,18 @@ MediaViewer::~MediaViewer() {
         imageReply = nullptr;
     }
     if (movie) movie->stop();
-    if (player) {
-        player->stop();
-        player->setSource(QUrl());
-    }
-    // Stop the download and local stream now, while the data they read still exists.
+    // Close the download and local stream before stopping the player: stopping can
+    // wait on a player thread that is itself waiting for this stream.
     if (fullReply) {
         fullReply->disconnect();
         fullReply->abort();
         fullReply->deleteLater();
     }
     qDeleteAll(findChildren<QTcpServer *>(Qt::FindDirectChildrenOnly));
+    if (player) {
+        player->stop();
+        player->setSource(QUrl());
+    }
     // Removed on close, not on click, so the open viewer can still use the file.
     if (!isFavorite(mediaUrl)) QFile::remove(favoritePath(mediaUrl));
 }
