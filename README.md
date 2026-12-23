@@ -46,7 +46,7 @@ fish build.fish
 ```
 The binary will be located at `build/mediafinder`.
 
-### Android Cross-Compilation
+### Android Cross-Compilation - Might work
 
 Prerequisites: Android SDK/NDK (r26b recommended), Qt 6 for Android (`arm64-v8a`).
 
