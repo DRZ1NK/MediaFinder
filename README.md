@@ -8,9 +8,9 @@ A high-performance, cross-platform Qt 6 media viewer and organizer designed for 
 
 - **Cyberpunk Terminal UI**: High-contrast dark neon styling (`style.h`) mimicking terminal displays.
 - **120Hz Smooth Scrolling & Motion Blur**: Exponential-smoothing momentum wheel-scroll with velocity-driven blur effects (`widgets.h`).
-- **Cross-Platform Support - Coming Soon**:
+- **Cross-Platform Support**:
   - **Linux**: Full desktop integration including DBus and MPRIS media key bindings.
-  - **Android**: Custom `AndroidManifest.xml`, automatic JSON fallback when libsodium is unavailable, and touch-optimized navigation.
+  - **Android - Coming soon**: Custom `AndroidManifest.xml`, automatic JSON fallback when libsodium is unavailable, and touch-optimized navigation.
 - **Robust Media Toolset**: Password-protected private view, folder blacklist filtering, and fast media navigation.
 
 ---
