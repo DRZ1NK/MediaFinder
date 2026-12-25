@@ -5,6 +5,7 @@
 #include <QStyleFactory>
 
 #include "config.h"
+#include "devmenu.h"
 #include "mediafinder.h"
 #include "passworddialog.h"
 #include "setupdialog.h"
@@ -14,6 +15,7 @@ int main(int argc, char *argv[]) {
     qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", ",");
     QApplication app(argc, argv);
     QCoreApplication::setApplicationName("mediafinder");
+    installDevLog();
     app.setStyle(QStyleFactory::create("Fusion"));
     app.setStyleSheet(QString::fromUtf8(CYBER_RED_TERMINAL_STYLESHEET));
     app.setProperty("_q_mpris", true); // hint to Qt to register as media app

@@ -1,4 +1,6 @@
 #include "mediafinder.h"
+#include "devmenu.h"
+#include <QAbstractNetworkCache>
 
 #include <QGraphicsBlurEffect>
 #include <QGraphicsOpacityEffect>
@@ -871,6 +873,12 @@ void MediaFinder::newSearch() {
     acTimer->stop();
     cancelAutocomplete();
     suggestionList->hide();
+
+    if (searchBar->text().trimmed() == "!dev") {
+        searchBar->clear();
+        showDevMenu(this, nam.cache());
+        return;
+    }
 
     // refresh = true: pressing Search always starts over and refetches.
     load(0, searchBar->text().trimmed(), apiSelector->currentData().toInt(), true);

@@ -14,6 +14,7 @@ SOURCES += \
     passworddialog.cpp \
     mediaviewer.cpp \
     mediastream.cpp \
+    devmenu.cpp \
     mediafinder.cpp
 
 HEADERS += \
@@ -27,4 +28,5 @@ HEADERS += \
     passworddialog.h \
     mediaviewer.h \
     mediastream.h \
+    devmenu.h \
     mediafinder.h

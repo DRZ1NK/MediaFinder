@@ -32,6 +32,8 @@ set(SOURCES
     mediaviewer.h
     mediastream.cpp
     mediastream.h
+    devmenu.cpp
+    devmenu.h
     mediafinder.cpp
     mediafinder.h
 )
