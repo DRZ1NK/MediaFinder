@@ -1,5 +1,6 @@
 #include "mediaviewer.h"
 #include "config.h"
+#include "mediastream.h"
 #include <QAbstractNetworkCache>
 
 #include <QAudioOutput>
@@ -14,9 +15,6 @@
 #include <QFile>
 #include <QJsonObject>
 #include <QJsonArray>
-#include <QTcpServer>
-#include <QTcpSocket>
-#include <memory>
 #include <QGraphicsBlurEffect>
 #include <QGraphicsOpacityEffect>
 #include <QGuiApplication>
@@ -170,7 +168,8 @@ MediaViewer::~MediaViewer() {
         fullReply->abort();
         fullReply->deleteLater();
     }
-    qDeleteAll(findChildren<QTcpServer *>(Qt::FindDirectChildrenOnly));
+    delete stream;
+    stream = nullptr;
     if (player) {
         player->stop();
         player->setSource(QUrl());
@@ -529,9 +528,10 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
     }
     mediaRequest.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
     if (!rawMediaData.isEmpty()) {   // saved favorite: play it from memory
-        videoData = rawMediaData;
-        fullSize = videoData.size();
-        player->setSource(streamThroughApp(videoUrl));
+        stream = new MediaStream(mediaRequest);
+        stream->append(rawMediaData);
+        stream->finish(true);
+        player->setSource(stream->start());
         player->play();
         return;
     }
@@ -540,19 +540,20 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
     QNetworkReply *full = nam->get(mediaRequest);
     fullReply = full;
     downloadBtn->setEnabled(false);   // re-enabled when the copy is ready
-    auto start = [this, videoUrl] {
+    stream = new MediaStream(mediaRequest);
+    auto start = [this] {
         if (player->source().isEmpty()) {
-            player->setSource(streamThroughApp(videoUrl));
+            player->setSource(stream->start());
             player->play();
         }
     };
     connect(full, &QNetworkReply::metaDataChanged, this, [this, full, start] {
         const int code = full->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         if (code != 200) return;
-        fullSize = full->header(QNetworkRequest::ContentLengthHeader).toLongLong();
+        stream->setFullSize(full->header(QNetworkRequest::ContentLengthHeader).toLongLong());
         start();
     });
-    connect(full, &QNetworkReply::readyRead, this, [this, full] { videoData += full->readAll(); });
+    connect(full, &QNetworkReply::readyRead, this, [this, full] { stream->append(full->readAll()); });
     connect(full, &QNetworkReply::downloadProgress, this, [this, statusLbl](qint64 got, qint64 total) {
         if (total > 0 && got < total)
             statusLbl->setText(QString("Downloading in background… %1%").arg(got * 100 / total));
@@ -561,11 +562,12 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
         full->deleteLater();
         downloadBtn->setEnabled(true);
         if (full->error() != QNetworkReply::NoError) {
+            stream->finish(false);
             statusLbl->setText("Download error: " + full->errorString());
         } else {
-            videoData += full->readAll();
-            fullSize = videoData.size();
-            rawMediaData = videoData;   // shared, not a second copy
+            stream->append(full->readAll());
+            stream->finish(true);
+            rawMediaData = stream->data();   // shared, not a second copy
             statusLbl->setText("Fully downloaded");
             saveFavorite();
         }
@@ -573,80 +575,6 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
     });
     // Viewer closed: stop downloading.
     connect(this, &QObject::destroyed, full, [full] { full->disconnect(); full->abort(); full->deleteLater(); });
-}
-
-// The player cannot send our headers itself, so it reads from a local address and
-// each of its requests is forwarded to the site as the bytes arrive.
-QUrl MediaViewer::streamThroughApp(const QUrl &url) {
-    auto *server = new QTcpServer(this);
-    if (!server->listen(QHostAddress::LocalHost)) return url;
-
-    connect(server, &QTcpServer::newConnection, this, [this, server] {
-        QTcpSocket *sock = server->nextPendingConnection();
-        connect(sock, &QTcpSocket::disconnected, sock, &QObject::deleteLater);
-        connect(sock, &QTcpSocket::readyRead, sock, [this, sock] {
-            if (sock->property("started").toBool() || !sock->peek(16384).contains("\r\n\r\n")) return;
-            sock->setProperty("started", true);
-
-            QNetworkRequest req = mediaRequest;
-            req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
-            req.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
-            req.setRawHeader("Accept-Encoding", "identity");
-            const QList<QByteArray> lines = sock->readAll().split('\n');
-            for (const QByteArray &line : lines)
-                if (line.toLower().startsWith("range:")) req.setRawHeader("Range", line.mid(6).trimmed());
-
-            // Serve from the background copy unless the player wants a part far ahead of it.
-            const QByteArray range = req.rawHeader("Range");   // "bytes=123-"
-            const qint64 from = range.mid(6, range.indexOf('-') - 6).toLongLong();
-            const bool haveAll = !rawMediaData.isEmpty();
-            if (fullSize > 0 && from < fullSize && (haveAll || (fullReply && from <= videoData.size() + 2000000))) {
-                sock->write("HTTP/1.1 206 Partial Content\r\nConnection: close\r\nAccept-Ranges: bytes\r\n"
-                            "Content-Length: " + QByteArray::number(fullSize - from) +
-                            "\r\nContent-Range: bytes " + QByteArray::number(from) + "-" +
-                            QByteArray::number(fullSize - 1) + "/" + QByteArray::number(fullSize) + "\r\n\r\n");
-                auto pos = std::make_shared<qint64>(from);
-                auto pump = [this, sock, pos] {
-                    while (*pos < videoData.size() && sock->bytesToWrite() < 1000000) {
-                        const QByteArray chunk = videoData.mid(*pos, 262144);
-                        sock->write(chunk);
-                        *pos += chunk.size();
-                    }
-                    if (*pos >= fullSize || (!fullReply && *pos >= videoData.size())) sock->disconnectFromHost();
-                };
-                connect(sock, &QTcpSocket::bytesWritten, sock, pump);
-                if (fullReply) {
-                    connect(fullReply, &QNetworkReply::readyRead, sock, pump);
-                    connect(fullReply, &QNetworkReply::finished, sock, pump);
-                }
-                pump();
-                return;
-            }
-
-            QNetworkReply *r = mediaNam->get(req);
-            auto sendHead = [sock, r] {
-                const int code = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-                if (sock->property("head").toBool() || code == 0 || (code >= 300 && code < 400)) return;
-                sock->setProperty("head", true);
-                QByteArray head = "HTTP/1.1 " + QByteArray::number(code) + " OK\r\nConnection: close\r\n";
-                for (const char *name : {"Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"})
-                    if (r->hasRawHeader(name)) head += QByteArray(name) + ": " + r->rawHeader(name) + "\r\n";
-                sock->write(head + "\r\n");
-            };
-            connect(r, &QNetworkReply::readyRead, sock, [sock, r, sendHead] {
-                sendHead();
-                sock->write(r->readAll());
-            });
-            connect(r, &QNetworkReply::finished, sock, [sock, r, sendHead] {
-                sendHead();
-                sock->write(r->readAll());
-                sock->disconnectFromHost();
-            });
-            // Player closed the connection (seek or Back): stop downloading.
-            connect(sock, &QObject::destroyed, r, [r] { r->disconnect(); r->abort(); r->deleteLater(); });
-        });
-    });
-    return QUrl(QString("http://127.0.0.1:%1/%2").arg(server->serverPort()).arg(url.fileName()));
 }
 
                                    void MediaViewer::setupImageViewer(const QUrl &imageUrl, QNetworkAccessManager *nam,

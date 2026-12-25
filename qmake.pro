@@ -13,6 +13,7 @@ SOURCES += \
     blacklist.cpp \
     passworddialog.cpp \
     mediaviewer.cpp \
+    mediastream.cpp \
     mediafinder.cpp
 
 HEADERS += \
@@ -25,4 +26,5 @@ HEADERS += \
     blacklist.h \
     passworddialog.h \
     mediaviewer.h \
+    mediastream.h \
     mediafinder.h

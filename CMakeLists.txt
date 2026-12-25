@@ -30,6 +30,8 @@ set(SOURCES
     passworddialog.h
     mediaviewer.cpp
     mediaviewer.h
+    mediastream.cpp
+    mediastream.h
     mediafinder.cpp
     mediafinder.h
 )

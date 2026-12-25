@@ -9,6 +9,7 @@
 #include <QUrl>
 #include <QWidget>
 
+class QAbstractNetworkCache;
 class QAudioOutput;
 class QBuffer;
 class QEvent;
@@ -56,9 +57,10 @@ protected:
 private:
     void goBack();
     void downloadMedia();
+    void saveFavorite();
+    void showImage(const QByteArray &data);
     void setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *nam, int apiType,
                           QVBoxLayout *layout);
-    QUrl streamThroughApp(const QUrl &url);
     void setupImageViewer(const QUrl &imageUrl, QNetworkAccessManager *nam, int apiType,
                           QVBoxLayout *layout);
     void setZoomMode(ZoomMode mode);
@@ -67,6 +69,7 @@ private:
     QString formatTime(qint64 ms) const;
 
     QUrl mediaUrl;
+    QAbstractNetworkCache *mediaCache = nullptr;
     QNetworkReply *imageReply = nullptr;
 
     QScrollArea *scrollArea = nullptr;
@@ -85,8 +88,7 @@ private:
     QNetworkAccessManager *mediaNam = nullptr;   // set for videos only
     QNetworkRequest mediaRequest;
     QPointer<QNetworkReply> fullReply;   // background download of a video
-    QByteArray videoData;                // what it has delivered so far
-    qint64 fullSize = -1;
+    class MediaStream *stream = nullptr; // what the player reads from
 
     QMediaPlayer *player = nullptr;
     QAudioOutput *audioOutput = nullptr;
