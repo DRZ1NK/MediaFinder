@@ -56,11 +56,16 @@ public:
 
     QJsonArray favorites;   // objects: url, preview, title, api
 
+    // Encryption for offline favorite files. Both return empty on failure.
+    QByteArray seal(const QByteArray &plain);
+    QByteArray unseal(const QByteArray &sealed) const;
+
 private:
     bool ensureAutoKey(QByteArray &outKey) const;
 
     QByteArray key;                  // 32 bytes active encryption key
     QByteArray salt;
+    QByteArray mediaKey;             // random; kept in config.dat so password changes keep it
     quint64 opsLimit = 0;
     quint64 memLimit = 0;
     bool usesPassword = false;

@@ -259,6 +259,7 @@ Config::LoadResult Config::load(const QString &password) {
     blacklistText = bl.value("text").toString();
     blacklistEnabled = bl.value("enabled").toBool(true);
     favorites = o.value("favorites").toArray();
+    mediaKey = QByteArray::fromBase64(o.value("media_key").toString().toLatin1());
     return LoadResult::Ok;
 }
 
@@ -271,6 +272,7 @@ bool Config::save() const {
         {"e621", QJsonObject{{"username", e621User}, {"api_key", e621ApiKey}}},
         {"blacklist", QJsonObject{{"enabled", blacklistEnabled}, {"text", blacklistText}}},
         {"favorites", favorites},
+        {"media_key", QString::fromLatin1(mediaKey.toBase64())},
     };
     QByteArray plain = QJsonDocument(obj).toJson(QJsonDocument::Compact);
 
@@ -384,6 +386,39 @@ bool Config::setPassword(const QString &password) {
     memLimit = mem;
     usesPassword = true;
     return true;
+}
+
+// ----------------------------------------------------------- offline favorites
+
+// Output layout: nonce, then ciphertext + tag.
+QByteArray Config::seal(const QByteArray &plain) {
+    if (!sodiumReady()) return {};
+    if (mediaKey.size() != KEY_LEN) {
+        mediaKey.resize(KEY_LEN);
+        randombytes_buf(mediaKey.data(), KEY_LEN);
+        if (!save()) { clearBuf(mediaKey); return {}; }   // never encrypt with a key we could lose
+    }
+    QByteArray out(NONCE_LEN + plain.size() + TAG_LEN, 0);
+    auto *p = reinterpret_cast<unsigned char *>(out.data());
+    randombytes_buf(p, NONCE_LEN);
+    if (crypto_aead_xchacha20poly1305_ietf_encrypt(
+            p + NONCE_LEN, nullptr, reinterpret_cast<const unsigned char *>(plain.constData()),
+            plain.size(), nullptr, 0, nullptr, p,
+            reinterpret_cast<const unsigned char *>(mediaKey.constData())) != 0)
+        return {};
+    return out;
+}
+
+QByteArray Config::unseal(const QByteArray &sealed) const {
+    if (!sodiumReady() || mediaKey.size() != KEY_LEN || sealed.size() < NONCE_LEN + TAG_LEN) return {};
+    QByteArray plain(sealed.size() - NONCE_LEN - TAG_LEN, 0);
+    const auto *p = reinterpret_cast<const unsigned char *>(sealed.constData());
+    if (crypto_aead_xchacha20poly1305_ietf_decrypt(
+            reinterpret_cast<unsigned char *>(plain.data()), nullptr, nullptr, p + NONCE_LEN,
+            sealed.size() - NONCE_LEN, nullptr, 0, p,
+            reinterpret_cast<const unsigned char *>(mediaKey.constData())) != 0)
+        return {};
+    return plain;
 }
 
 // ----------------------------------------------------------- legacy (v1) files
