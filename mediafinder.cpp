@@ -2,6 +2,9 @@
 #include "devmenu.h"
 #include <QAbstractNetworkCache>
 
+#include <QMenu>
+#include <QTabWidget>
+#include <QClipboard>
 #include <QGraphicsBlurEffect>
 #include <QGraphicsOpacityEffect>
 #include <QPropertyAnimation>
@@ -371,6 +374,7 @@ namespace {
 MediaFinder::MediaFinder() {
     setWindowTitle("MEDIAFINDER // TTY0");
     resize(1060, 740);
+    watchNetwork(&nam);
     installEventFilter(this);
 
     // On-disk HTTP cache (thumbnails and full images). Revisiting a page or
@@ -502,7 +506,72 @@ MediaFinder::MediaFinder() {
 
     rootStack = new QStackedWidget;
     rootStack->layout()->setSizeConstraint(QLayout::SetNoConstraint);
-    rootStack->addWidget(searchPageWidget);
+
+    mediaTabWidget = new QTabWidget(this);
+    mediaTabWidget->setTabsClosable(true);
+    mediaTabWidget->setDocumentMode(true);
+    mediaTabWidget->addTab(searchPageWidget, "Search");   // Search stays as the permanent first tab
+    connect(mediaTabWidget, &QTabWidget::tabCloseRequested, this, [this](int index) {
+        if (index == 0) return;   // never close the Search tab
+        QWidget *w = mediaTabWidget->widget(index);
+        mediaTabWidget->removeTab(index);
+        if (w) w->deleteLater();
+        if (mediaTabWidget->count() <= 1) {   // only the Search tab remains
+            if (viewerFromFavorites && favoritesPage) {
+                for (int i = favoritesList->count() - 1; i >= 0; --i) {
+                    const QString url = favoritesList->item(i)->data(Qt::UserRole).toJsonObject().value("url").toString();
+                    bool kept = false;
+                    for (const auto &f : std::as_const(Config::instance().favorites))
+                        kept = kept || f.toObject().value("url").toString() == url;
+                    if (!kept) delete favoritesList->takeItem(i);
+                }
+                showListPage(favoritesPage, favoritesList, favoritesScroll);
+            } else {
+                showListPage(searchPageWidget, results, resultsScroll);
+            }
+#if !defined(Q_OS_ANDROID)
+            mpris.setViewer(nullptr);
+#endif
+        }
+    });
+    connect(mediaTabWidget, &QTabWidget::currentChanged, this, [this](int index) {
+        if (index >= 0) {
+            auto *viewer = qobject_cast<MediaViewer *>(mediaTabWidget->widget(index));
+            activeViewer = viewer;
+#if !defined(Q_OS_ANDROID)
+            mpris.setViewer(viewer);
+#endif
+        } else {
+            activeViewer = nullptr;
+#if !defined(Q_OS_ANDROID)
+            mpris.setViewer(nullptr);
+#endif
+        }
+    });
+    rootStack->addWidget(mediaTabWidget);
+
+    results->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(results, &QListWidget::customContextMenuRequested, this, [this](const QPoint &pos) {
+        QListWidgetItem *item = results->itemAt(pos);
+        if (!item) return;
+        const QString urlStr = item->data(Qt::UserRole).toString();
+        if (urlStr.isEmpty()) return;
+        const QString title = item->text();
+        const QString previewUrl = item->data(Qt::UserRole + 1).toString();
+
+        QMenu menu(this);
+        menu.addAction("Open", [this, urlStr, title, previewUrl]() {
+            openInCurrentTab(QUrl(urlStr), title, previewUrl, activeApi);
+        });
+        menu.addAction("Open in New Tab", [this, urlStr, title, previewUrl]() {
+            openInNewTab(QUrl(urlStr), title, previewUrl, activeApi);
+        });
+        menu.addAction("Copy URL", [this, urlStr]() {
+            QGuiApplication::clipboard()->setText(urlStr);
+            status->setText("Media URL copied to clipboard.");
+        });
+        menu.exec(results->mapToGlobal(pos));
+    });
 
     auto *outerLayout = new QVBoxLayout(this);
     outerLayout->setContentsMargins(0, 0, 0, 0);
@@ -637,8 +706,39 @@ void MediaFinder::updateTelemetry() {
     telemetryLabel->setText(QString("[ NET: %1 | ITEMS: %2 | %3 ]").arg(net, items, clock));
 }
 
-void MediaFinder::openInlineViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api) {
-    closeInlineViewer();
+void MediaFinder::setupViewer(MediaViewer *viewer) {
+    connect(viewer, &MediaViewer::backRequested, this, [this, viewer]() {
+        int idx = mediaTabWidget->indexOf(viewer);
+        if (idx != -1) {
+            mediaTabWidget->removeTab(idx);
+            viewer->deleteLater();
+            if (mediaTabWidget->count() <= 1) {   // only the Search tab remains
+                if (viewerFromFavorites && favoritesPage) {
+                    for (int i = favoritesList->count() - 1; i >= 0; --i) {
+                        const QString url = favoritesList->item(i)->data(Qt::UserRole).toJsonObject().value("url").toString();
+                        bool kept = false;
+                        for (const auto &f : std::as_const(Config::instance().favorites))
+                            kept = kept || f.toObject().value("url").toString() == url;
+                        if (!kept) delete favoritesList->takeItem(i);
+                    }
+                    showListPage(favoritesPage, favoritesList, favoritesScroll);
+                } else {
+                    showListPage(searchPageWidget, results, resultsScroll);
+                }
+#if !defined(Q_OS_ANDROID)
+                mpris.setViewer(nullptr);
+#endif
+            }
+        }
+    });
+#if !defined(Q_OS_ANDROID)
+    connect(viewer, &MediaViewer::playbackStarted, this, [this]() {
+        mpris.notifyPlaying();
+    });
+#endif
+}
+
+void MediaFinder::openInNewTab(const QUrl &url, const QString &title, const QString &previewUrl, int api) {
     suggestionList->hide();
 
     viewerFromFavorites = favoritesPage && rootStack->currentWidget() == favoritesPage;
@@ -647,43 +747,79 @@ void MediaFinder::openInlineViewer(const QUrl &url, const QString &title, const 
     else
         resultsScroll = results->verticalScrollBar()->value();
 
-    activeViewer = new MediaViewer(url, title, &nam, api, previewUrl, this);
-    connect(activeViewer, &MediaViewer::backRequested, this, &MediaFinder::closeInlineViewer);
+    auto *viewer = new MediaViewer(url, title, &nam, api, previewUrl, this);
+    setupViewer(viewer);
+    int idx = mediaTabWidget->addTab(viewer, title.isEmpty() ? "Media" : title);
+    mediaTabWidget->setCurrentIndex(idx);
+    rootStack->setCurrentWidget(mediaTabWidget);
+    animatePageTransition(mediaTabWidget);
+    activeViewer = viewer;
 #if !defined(Q_OS_ANDROID)
-    connect(activeViewer, &MediaViewer::playbackStarted, this, [this]() {
-        mpris.notifyPlaying();
-    });
-#endif
-    rootStack->addWidget(activeViewer);
-    rootStack->setCurrentWidget(activeViewer);
-    animatePageTransition(activeViewer);
-#if !defined(Q_OS_ANDROID)
-    mpris.setViewer(activeViewer);
+    mpris.setViewer(viewer);
 #endif
 }
 
-void MediaFinder::closeInlineViewer() {
-    if (!activeViewer) return;
-    rootStack->removeWidget(activeViewer);
-    activeViewer->deleteLater();
-    activeViewer = nullptr;
+void MediaFinder::openInCurrentTab(const QUrl &url, const QString &title, const QString &previewUrl, int api) {
+    suggestionList->hide();
 
-    if (viewerFromFavorites) {
-        // Drop anything that was just unfavorited.
-        for (int i = favoritesList->count() - 1; i >= 0; --i) {
-            const QString url = favoritesList->item(i)->data(Qt::UserRole).toJsonObject().value("url").toString();
-            bool kept = false;
-            for (const auto &f : std::as_const(Config::instance().favorites))
-                kept = kept || f.toObject().value("url").toString() == url;
-            if (!kept) delete favoritesList->takeItem(i);
-        }
-        showListPage(favoritesPage, favoritesList, favoritesScroll);
+    viewerFromFavorites = favoritesPage && rootStack->currentWidget() == favoritesPage;
+    if (viewerFromFavorites)
+        favoritesScroll = favoritesList->verticalScrollBar()->value();
+    else
+        resultsScroll = results->verticalScrollBar()->value();
+
+    auto *viewer = new MediaViewer(url, title, &nam, api, previewUrl, this);
+    setupViewer(viewer);
+    int idx = mediaTabWidget->currentIndex();
+    if (idx == -1 || idx == 0) {
+        // No tabs yet, or currently on the permanent Search tab: add a new media tab
+        idx = mediaTabWidget->addTab(viewer, title.isEmpty() ? "Media" : title);
     } else {
-        showListPage(searchPageWidget, results, resultsScroll);
+        // Replace the current media tab (never the Search tab)
+        QWidget *old = mediaTabWidget->widget(idx);
+        mediaTabWidget->removeTab(idx);
+        if (old) old->deleteLater();
+        mediaTabWidget->insertTab(idx, viewer, title.isEmpty() ? "Media" : title);
     }
+    mediaTabWidget->setCurrentIndex(idx);
+    rootStack->setCurrentWidget(mediaTabWidget);
+    animatePageTransition(mediaTabWidget);
+    activeViewer = viewer;
 #if !defined(Q_OS_ANDROID)
-    mpris.setViewer(nullptr);
+    mpris.setViewer(viewer);
 #endif
+}
+
+void MediaFinder::openInlineViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api) {
+    openInCurrentTab(url, title, previewUrl, api);
+}
+
+void MediaFinder::closeInlineViewer() {
+    if (activeViewer) {
+        int idx = mediaTabWidget->indexOf(activeViewer);
+        if (idx != -1) {
+            mediaTabWidget->removeTab(idx);
+            activeViewer->deleteLater();
+            activeViewer = nullptr;
+        }
+    }
+    if (mediaTabWidget->count() <= 1) {   // only the Search tab remains
+        if (viewerFromFavorites) {
+            for (int i = favoritesList->count() - 1; i >= 0; --i) {
+                const QString url = favoritesList->item(i)->data(Qt::UserRole).toJsonObject().value("url").toString();
+                bool kept = false;
+                for (const auto &f : std::as_const(Config::instance().favorites))
+                    kept = kept || f.toObject().value("url").toString() == url;
+                if (!kept) delete favoritesList->takeItem(i);
+            }
+            showListPage(favoritesPage, favoritesList, favoritesScroll);
+        } else {
+            showListPage(searchPageWidget, results, resultsScroll);
+        }
+#if !defined(Q_OS_ANDROID)
+        mpris.setViewer(nullptr);
+#endif
+    }
 }
 
 bool MediaFinder::eventFilter(QObject *obj, QEvent *event) {
@@ -876,7 +1012,7 @@ void MediaFinder::newSearch() {
 
     if (searchBar->text().trimmed() == "!dev") {
         searchBar->clear();
-        showDevMenu(this, nam.cache());
+        showDevMenu(this, &nam);
         return;
     }
 
@@ -1225,6 +1361,31 @@ void MediaFinder::openFavorites() {
                          f.value("preview").toString(), f.value("api").toInt());
     });
 
+    list->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(list, &QListWidget::customContextMenuRequested, this, [this, list](const QPoint &pos) {
+        QListWidgetItem *item = list->itemAt(pos);
+        if (!item) return;
+        const QJsonObject f = item->data(Qt::UserRole).toJsonObject();
+        const QString urlStr = f.value("url").toString();
+        if (urlStr.isEmpty()) return;
+        const QString title = f.value("title").toString();
+        const QString previewUrl = f.value("preview").toString();
+        const int api = f.value("api").toInt();
+
+        QMenu menu(this);
+        menu.addAction("Open", [this, urlStr, title, previewUrl, api]() {
+            openInCurrentTab(QUrl(urlStr), title, previewUrl, api);
+        });
+        menu.addAction("Open in New Tab", [this, urlStr, title, previewUrl, api]() {
+            openInNewTab(QUrl(urlStr), title, previewUrl, api);
+        });
+        menu.addAction("Copy URL", [this, urlStr]() {
+            QGuiApplication::clipboard()->setText(urlStr);
+            status->setText("Media URL copied to clipboard.");
+        });
+        menu.exec(list->mapToGlobal(pos));
+    });
+
     rootStack->addWidget(favoritesPage);
     rootStack->setCurrentWidget(favoritesPage);
     list->setFocus();
@@ -1237,7 +1398,12 @@ void MediaFinder::closeFavorites() {
 
 // Returns to a list page at the scroll position it was left at.
 void MediaFinder::showListPage(QWidget *target, QListWidget *list, int scroll) {
-    rootStack->setCurrentWidget(target);
+    if (target == searchPageWidget) {
+        mediaTabWidget->setCurrentIndex(0);
+        rootStack->setCurrentWidget(mediaTabWidget);
+    } else {
+        rootStack->setCurrentWidget(target);
+    }
     animatePageTransition(target);
     list->setFocus();
     QTimer::singleShot(0, list, [list, scroll] {   // after the list has its size again
