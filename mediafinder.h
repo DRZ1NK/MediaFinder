@@ -26,6 +26,7 @@ class QListWidgetItem;
 class QNetworkReply;
 class QPushButton;
 class QStackedWidget;
+class QTabWidget;
 class QTimer;
 class SmoothListWidget;
 
@@ -51,6 +52,7 @@ class MediaFinder : public QWidget {
     Q_OBJECT
 public:
     MediaFinder();
+    ~MediaFinder() override;
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
@@ -77,11 +79,15 @@ private:
     void jumpTo(int pageNumber);                            // 1-based, from the page box
 
     // inline viewer
-    void openInlineViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api);
+    void openViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api, bool newTab);
+    void closeViewer();
+    void showTabs();
+    void updateTabs();
+    void showList();
+    void setActiveViewer(MediaViewer *viewer);
     void openFavorites();
     void closeFavorites();
     void showListPage(QWidget *target, QListWidget *list, int scroll);
-    void closeInlineViewer();
 
     // blacklist
     void updateBlacklistButton();
@@ -112,10 +118,13 @@ private:
     QTimer *acTimer = nullptr;
     QPushButton *searchBtn, *prevBtn, *nextBtn, *blacklistBtn, *settingsBtn, *favoritesBtn;
     QStackedWidget *rootStack;
+    QTabWidget *mediaTabWidget;
     QWidget *searchPageWidget;
     QWidget *favoritesPage = nullptr;
     QListWidget *favoritesList = nullptr;
-    bool viewerFromFavorites = false;
+    QWidget *listPage = nullptr;      // list to return to from the viewers
+    QWidget *preview = nullptr;       // the viewer a normal open reuses
+    QPushButton *tabsBtn = nullptr;
     int resultsScroll = 0, favoritesScroll = 0;
     SmoothListWidget *results;
     MediaViewer *activeViewer = nullptr;

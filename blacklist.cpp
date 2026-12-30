@@ -66,10 +66,22 @@ void Blacklist::setText(const QString &text) {
     }
 }
 
-bool Blacklist::blocks(const QStringList &tags, const QString &rating) const {
-    if (!isEnabled) return false;
+// Sexual content involving minors is hidden whatever the user's settings say.
+static bool sexualMinor(const QStringList &tags, const QString &rating) {
+    static const QStringList always{"loli", "lolicon", "shota", "shotacon", "toddlercon"};
+    static const QStringList unlessSafe{"child", "young", "cub", "toddler", "baby", "infant",
+                                        "underage", "preteen", "teen", "teenager"};
+    for (const QString &tag : tags) {
+        const QString t = tag.toLower();
+        if (always.contains(t) || (rating != "s" && unlessSafe.contains(t))) return true;
+    }
+    return false;
+}
 
+bool Blacklist::blocks(const QStringList &tags, const QString &rating) const {
     const QString r = rating.toLower();
+    if (sexualMinor(tags, r)) return true;
+    if (!isEnabled) return false;
 
     for (const Rule &rule : rules) {
         bool allMatch = true;

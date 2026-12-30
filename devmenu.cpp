@@ -60,12 +60,9 @@ namespace {
         return out + "Open files: " + QString::number(QDir("/proc/self/fd").entryList(QDir::NoDotAndDotDot | QDir::AllEntries | QDir::System).size());
     }
 
-    QString storage(QNetworkAccessManager *nam) {
-        const QString cache = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    QString storage() {
         return "Config folder: " + Config::dir() + "  " + mb(folderSize(Config::dir()))
             + "\nFavorites: " + mb(folderSize(Config::dir() + "/favorites"))
-            + "\nCache folder: " + cache + "  " + mb(folderSize(cache))
-            + "\nNetwork cache in use: " + mb(nam->cache() ? nam->cache()->cacheSize() : 0)
             + "\nFree disk space: " + mb(QStorageInfo(Config::dir()).bytesAvailable());
     }
 
@@ -154,7 +151,7 @@ void showDevMenu(QWidget *parent, QNetworkAccessManager *nam) {
     addTab("Log", [] { return joined(logLines); });
     addTab("Network", [] { return joined(netLines); });
     addTab("Process", process);
-    addTab("Storage", [nam] { return storage(nam); });
+    addTab("Storage", storage);
     addTab("Favorites", favorites);
     addTab("Formats", formats);
     addTab("Devices", devices);
@@ -204,10 +201,6 @@ void showDevMenu(QWidget *parent, QNetworkAccessManager *nam) {
         QObject::connect(button, &QPushButton::clicked, dialog, run);
         grid->addWidget(button);
     };
-    action("Clear network cache", [nam, result] {
-        if (nam->cache()) nam->cache()->clear();
-        result->setText("Cache cleared.");
-    });
     action("Clear log and network history", [result] {
         QMutexLocker lock(&logMutex);
         logLines.clear();

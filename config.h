@@ -7,8 +7,8 @@
 // All user settings live in ONE file, config.dat: account credentials and the
 // blacklist. The file is always encrypted (XChaCha20-Poly1305):
 //   - With a password: key = Argon2id(password, salt) (resists snoopers).
-//   - Without a password: random key stored in config.key (avoids plain text
-//     on disk/backups, no Argon2 delay).
+//   - Without a password: random key stored in config.key. This is only
+//     obfuscation: anyone who copies the folder can decrypt it.
 // There is no password recovery. Forget it and the data is gone.
 class Config {
 public:

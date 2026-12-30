@@ -1,7 +1,6 @@
 #include "mediaviewer.h"
 #include "config.h"
 #include "mediastream.h"
-#include <QAbstractNetworkCache>
 
 #include <QAudioOutput>
 #include <QBuffer>
@@ -9,6 +8,7 @@
 #include <QCryptographicHash>
 #include <QDir>
 #include <QFileInfo>
+#include <QHideEvent>
 #include <QSaveFile>
 #include <QEvent>
 #include <QFileDialog>
@@ -25,7 +25,6 @@
 #include <QMouseEvent>
 #include <QMovie>
 #include <QNetworkAccessManager>
-#include <QNetworkDiskCache>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QPropertyAnimation>
@@ -141,7 +140,6 @@ MediaViewer::MediaViewer(const QUrl &mediaUrl, const QString &title, QNetworkAcc
     headerCard->setLayout(headerBar);
     layout->addWidget(headerCard);
 
-    mediaCache = nam->cache();
     // A saved favorite is decrypted into memory only; if unreadable, it is fetched again.
     QFile saved(favoritePath(mediaUrl));
     if (saved.open(QIODevice::ReadOnly))
@@ -182,7 +180,6 @@ MediaViewer::~MediaViewer() {
 void MediaViewer::saveFavorite() {
 #if !defined(Q_OS_ANDROID)   // no libsodium there, so no offline copies
     if (!isFavorite(mediaUrl)) return;
-    if (mediaCache) mediaCache->remove(mediaUrl);   // drop the unencrypted cached copy
     const QString path = favoritePath(mediaUrl);
     if (rawMediaData.isEmpty() || Config::instance().unseal([&path] {
             QFile f(path);
@@ -197,15 +194,12 @@ void MediaViewer::saveFavorite() {
 }
 
 void MediaViewer::goBack() {
-    if (imageReply) {
-        imageReply->disconnect(this);
-        imageReply->abort();
-        imageReply->deleteLater();
-        imageReply = nullptr;
-    }
-    if (movie) movie->stop();
-    if (player) player->stop();
-    emit backRequested();
+    emit backRequested();   // the destructor cleans up; a kept tab carries on loading
+}
+
+void MediaViewer::hideEvent(QHideEvent *event) {
+    QWidget::hideEvent(event);
+    if (player && !event->spontaneous()) player->pause();   // not on minimise
 }
 
 void MediaViewer::downloadMedia() {
@@ -364,7 +358,10 @@ void MediaViewer::keyPressEvent(QKeyEvent *event) {
 void MediaViewer::showEvent(QShowEvent *event) {
     QWidget::showEvent(event);
     QTimer::singleShot(0, this, &MediaViewer::updateImageDisplay);
-    if (player) setFocus();
+    if (player) {
+        setFocus();
+        if (!userPaused) player->play();
+    }
 }
 
 void MediaViewer::resizeEvent(QResizeEvent *event) {
@@ -384,14 +381,6 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
     QSettings settings;
     const int savedVolPercent = qBound(0, settings.value(kAudioVolumeKey, 75).toInt(), 100);
     const bool savedMuted = settings.value(kAudioMutedKey, false).toBool();
-
-    if (!nam->cache()) {
-        auto *cache = new QNetworkDiskCache(nam);
-        cache->setCacheDirectory(
-            QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/http");
-        cache->setMaximumCacheSize(512LL * 1024 * 1024);
-        nam->setCache(cache);
-    }
 
     videoWidget = new QVideoWidget(this);
     videoWidget->installEventFilter(this);
@@ -498,7 +487,7 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
                         statusLbl->setText("Playing");
                         playPauseBtn->setText(
                             player->playbackState() == QMediaPlayer::PlayingState ? "Pause" : "Play");
-                        emit playbackStarted();
+                        if (isVisible()) emit playbackStarted();
                     } else if (st == QMediaPlayer::BufferingMedia) {
                         statusLbl->setText("Buffering…");
                     } else if (st == QMediaPlayer::StalledMedia) {
@@ -508,6 +497,7 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
 
         connect(player, &QMediaPlayer::playbackStateChanged, this,
                 [this](QMediaPlayer::PlaybackState st) {
+                    if (st == QMediaPlayer::PlayingState && !isVisible()) player->pause();
                     if (playPauseBtn)
                         playPauseBtn->setText(st == QMediaPlayer::PlayingState ? "Pause" : "Play");
                 });
@@ -526,7 +516,6 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
     } else {
         applyE621UserAgent(mediaRequest);
     }
-    mediaRequest.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
     if (!rawMediaData.isEmpty()) {   // saved favorite: play it from memory
         stream = new MediaStream(mediaRequest);
         stream->append(rawMediaData);

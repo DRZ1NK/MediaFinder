@@ -1,6 +1,11 @@
 #include "config.h"
 
+#include <QtGlobal>
+#if defined(Q_OS_ANDROID)
+#include "sodium_stub.h"
+#else
 #include <sodium.h>
+#endif
 
 #include <QCoreApplication>
 #include <QDir>

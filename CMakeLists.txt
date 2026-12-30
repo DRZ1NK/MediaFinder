@@ -44,10 +44,6 @@ endif()
 
 qt_add_executable(mediafinder ${SOURCES})
 
-if(ANDROID)
-    qt_finalize_executable(mediafinder)
-endif()
-
 target_include_directories(mediafinder PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 set(LIBS
@@ -62,3 +58,7 @@ if(NOT ANDROID)
 endif()
 
 target_link_libraries(mediafinder PRIVATE ${LIBS})
+
+if(ANDROID)
+    qt_finalize_executable(mediafinder)
+endif()

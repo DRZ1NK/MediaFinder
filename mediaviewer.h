@@ -9,10 +9,10 @@
 #include <QUrl>
 #include <QWidget>
 
-class QAbstractNetworkCache;
 class QAudioOutput;
 class QBuffer;
 class QEvent;
+class QHideEvent;
 class QLabel;
 class QMediaPlayer;
 class QMovie;
@@ -52,6 +52,7 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void showEvent(QShowEvent *event) override;
+    void hideEvent(QHideEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
 
 private:
@@ -69,7 +70,6 @@ private:
     QString formatTime(qint64 ms) const;
 
     QUrl mediaUrl;
-    QAbstractNetworkCache *mediaCache = nullptr;
     QNetworkReply *imageReply = nullptr;
 
     QScrollArea *scrollArea = nullptr;
