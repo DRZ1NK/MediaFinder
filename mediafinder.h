@@ -10,7 +10,7 @@
 #include <QWidget>
 
 #include "blacklist.h"
-#if !defined(Q_OS_ANDROID)
+#if defined(Q_OS_LINUX)
 #include "mpris.h"
 #endif
 
@@ -151,7 +151,7 @@ private:
     QList<Cursor> pageStarts;          // pageStarts[n] = where displayed page n starts
     QHash<int, ParsedPage> rawPages;   // raw API pages of this search (never refetched)
     Blacklist blacklist;
-#if !defined(Q_OS_ANDROID)
+#if defined(Q_OS_LINUX)
     MprisPlayer mpris;
 #endif
 

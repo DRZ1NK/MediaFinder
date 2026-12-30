@@ -178,7 +178,6 @@ MediaViewer::~MediaViewer() {
 
 // Does nothing until the media has fully arrived; called again when it has.
 void MediaViewer::saveFavorite() {
-#if !defined(Q_OS_ANDROID)   // no libsodium there, so no offline copies
     if (!isFavorite(mediaUrl)) return;
     const QString path = favoritePath(mediaUrl);
     if (rawMediaData.isEmpty() || Config::instance().unseal([&path] {
@@ -190,7 +189,6 @@ void MediaViewer::saveFavorite() {
     QSaveFile file(path);   // never leaves a half-written copy
     if (!file.open(QIODevice::WriteOnly) || sealed.isEmpty() || file.write(sealed) != sealed.size() || !file.commit())
         QMessageBox::warning(this, "Favorites", "Could not save an offline copy:\n" + file.errorString());
-#endif
 }
 
 void MediaViewer::goBack() {
@@ -223,15 +221,9 @@ void MediaViewer::downloadMedia() {
     QString defaultName = mediaUrl.fileName();
     if (defaultName.isEmpty()) defaultName = "media_download";
 
-#if defined(Q_OS_ANDROID)
-    const QString dirPath = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
-    QDir().mkpath(dirPath);
-    const QString filePath = dirPath + "/" + defaultName;
-#else
     const QString filePath = QFileDialog::getSaveFileName(
         this, "Save Media", QDir::homePath() + "/" + defaultName);
     if (filePath.isEmpty()) return;
-#endif
 
     QFile file(filePath);
     if (!file.open(QIODevice::WriteOnly)) {

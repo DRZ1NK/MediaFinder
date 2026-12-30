@@ -1,11 +1,6 @@
 #include "config.h"
 
-#include <QtGlobal>
-#if defined(Q_OS_ANDROID)
-#include "sodium_stub.h"
-#else
 #include <sodium.h>
-#endif
 
 #include <QCoreApplication>
 #include <QDir>
@@ -55,12 +50,8 @@ constexpr quint64 MIN_MEM = 8 * 1024;
 constexpr quint64 MAX_MEM = 1024ull * 1024 * 1024;
 
 bool sodiumReady() {
-#if defined(Q_OS_ANDROID)
-    return false; // shortcut: Android omits libsodium; unencrypted config only, upgrade when NDK bundle added
-#else
     static const bool ok = (sodium_init() >= 0);
     return ok;
-#endif
 }
 
 QByteArray deriveKey(const QString &password, const QByteArray &salt, quint64 ops, quint64 mem) {

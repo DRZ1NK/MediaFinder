@@ -45,7 +45,7 @@
 #include <utility>
 
 #include "blacklist.h"
-#if !defined(Q_OS_ANDROID)
+#if defined(Q_OS_LINUX)
 #include "mpris.h"
 #endif
 #include "config.h"
@@ -691,7 +691,7 @@ void MediaFinder::updateTelemetry() {
 
 void MediaFinder::setActiveViewer(MediaViewer *viewer) {
     activeViewer = viewer;
-#if !defined(Q_OS_ANDROID)
+#if defined(Q_OS_LINUX)
     mpris.setViewer(viewer);
 #endif
 }
@@ -702,7 +702,7 @@ void MediaFinder::openViewer(const QUrl &url, const QString &title, const QStrin
 
     auto *viewer = new MediaViewer(url, title, &nam, api, previewUrl, this);
     connect(viewer, &MediaViewer::backRequested, this, &MediaFinder::closeViewer);
-#if !defined(Q_OS_ANDROID)
+#if defined(Q_OS_LINUX)
     connect(viewer, &MediaViewer::playbackStarted, this, [this]() { mpris.notifyPlaying(); });
 #endif
     if (!newTab) {

@@ -5,14 +5,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-if(ANDROID)
-    find_package(Qt6 REQUIRED COMPONENTS Widgets Network Multimedia MultimediaWidgets)
-else()
-    find_package(Qt6 REQUIRED COMPONENTS Widgets Network Multimedia MultimediaWidgets DBus)
-    # libsodium does the encryption (Argon2id + XChaCha20-Poly1305).
-    find_package(PkgConfig REQUIRED)
-    pkg_check_modules(SODIUM REQUIRED IMPORTED_TARGET libsodium)
-endif()
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network Multimedia MultimediaWidgets)
+# libsodium does the encryption (Argon2id + XChaCha20-Poly1305).
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SODIUM REQUIRED IMPORTED_TARGET libsodium)
 
 set(SOURCES
     main.cpp
@@ -38,27 +34,22 @@ set(SOURCES
     mediafinder.h
 )
 
-if(NOT ANDROID)
-    list(APPEND SOURCES mpris.h mpris.cpp)
-endif()
-
-qt_add_executable(mediafinder ${SOURCES})
-
-target_include_directories(mediafinder PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-
 set(LIBS
     Qt6::Widgets
     Qt6::Network
     Qt6::Multimedia
     Qt6::MultimediaWidgets
+    PkgConfig::SODIUM
 )
 
-if(NOT ANDROID)
-    list(APPEND LIBS Qt6::DBus PkgConfig::SODIUM)
+# Media-key integration over D-Bus is Linux only.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    list(APPEND SOURCES mpris.h mpris.cpp)
+    list(APPEND LIBS Qt6::DBus)
 endif()
 
+qt_add_executable(mediafinder ${SOURCES})
+set_target_properties(mediafinder PROPERTIES WIN32_EXECUTABLE ON)   # no console window
+target_include_directories(mediafinder PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(mediafinder PRIVATE ${LIBS})
-
-if(ANDROID)
-    qt_finalize_executable(mediafinder)
-endif()
