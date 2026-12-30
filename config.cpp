@@ -255,6 +255,8 @@ Config::LoadResult Config::load(const QString &password) {
     blacklistText = bl.value("text").toString();
     blacklistEnabled = bl.value("enabled").toBool(true);
     favorites = o.value("favorites").toArray();
+    hwDecode = o.value("hw_decode").toBool(true);
+    blur = o.value("blur").toBool(false);
     mediaKey = QByteArray::fromBase64(o.value("media_key").toString().toLatin1());
     return LoadResult::Ok;
 }
@@ -268,6 +270,8 @@ bool Config::save() const {
         {"e621", QJsonObject{{"username", e621User}, {"api_key", e621ApiKey}}},
         {"blacklist", QJsonObject{{"enabled", blacklistEnabled}, {"text", blacklistText}}},
         {"favorites", favorites},
+        {"hw_decode", hwDecode},
+        {"blur", blur},
         {"media_key", QString::fromLatin1(mediaKey.toBase64())},
     };
     QByteArray plain = QJsonDocument(obj).toJson(QJsonDocument::Compact);

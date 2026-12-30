@@ -3,6 +3,8 @@
 #include <cmath>
 
 #include <QGraphicsBlurEffect>
+
+#include "config.h"
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMouseEvent>
@@ -138,7 +140,7 @@ public:
             bar->setValue(qRound(currentScroll));
 
             const double radius = qMin(5.0, std::abs(diff) * 0.025);
-            if (radius > 0.35) {
+            if (radius > 0.35 && Config::instance().blur) {
                 blurEffect->setEnabled(true);
                 blurEffect->setBlurRadius(radius);
             } else {
@@ -205,7 +207,7 @@ public:
             bar->setValue(qRound(currentV));
 
             const double radius = qMin(5.0, std::abs(diff) * 0.025);
-            if (radius > 0.35) {
+            if (radius > 0.35 && Config::instance().blur) {
                 blurEffect->setEnabled(true);
                 blurEffect->setBlurRadius(radius);
             } else {

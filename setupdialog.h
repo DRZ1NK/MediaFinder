@@ -28,5 +28,7 @@ private:
     QLineEdit *pwEdit;
     QLineEdit *pw2Edit;
     QCheckBox *showKeysBox;
+    QCheckBox *hwDecodeBox;
+    QCheckBox *blurBox;
     QCheckBox *removePwBox = nullptr;
 };

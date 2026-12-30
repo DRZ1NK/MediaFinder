@@ -46,7 +46,7 @@
 namespace {
 
     void fadeInWidget(QWidget *w, int durationMs = 200) {
-        if (!w) return;
+        if (!w || !Config::instance().blur) return;
         auto *effect = new QGraphicsBlurEffect(w);
         effect->setBlurHints(QGraphicsBlurEffect::PerformanceHint);
         w->setGraphicsEffect(effect);

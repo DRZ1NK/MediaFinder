@@ -131,6 +131,17 @@ SetupDialog::SetupDialog(Config &cfg, Mode mode, QWidget *parent)
         layout->addWidget(removePwBox);
     }
 
+    layout->addSpacing(4);
+    layout->addWidget(titleLabel("Performance"));
+    hwDecodeBox = new QCheckBox("Hardware video decoding (restart to apply)");
+    hwDecodeBox->setChecked(config.hwDecode);
+    hwDecodeBox->setToolTip("Uses less CPU. Turn off if videos are black, garbled or crash the app.");
+    blurBox = new QCheckBox("Blur effects");
+    blurBox->setChecked(config.blur);
+    blurBox->setToolTip("Motion blur and blurred transitions. Uses more CPU.");
+    layout->addWidget(hwDecodeBox);
+    layout->addWidget(blurBox);
+
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel);
     if (mode != Settings) buttons->button(QDialogButtonBox::Cancel)->setText("Quit");
     layout->addWidget(buttons);
@@ -188,6 +199,8 @@ void SetupDialog::saveAndClose() {
         return;
     }
 
+    config.hwDecode = hwDecodeBox->isChecked();
+    config.blur = blurBox->isChecked();
     config.r34UserId = userId;
     config.r34ApiKey = r34KeyEdit->text().trimmed();
     config.e621User = e621UserEdit->text().trimmed();

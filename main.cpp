@@ -12,7 +12,6 @@
 #include "style.h"
 
 int main(int argc, char *argv[]) {
-    qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", ",");
     QApplication app(argc, argv);
     QCoreApplication::setApplicationName("mediafinder");
     installDevLog();
@@ -62,6 +61,9 @@ int main(int argc, char *argv[]) {
                               "\n\nDelete it to start over with a fresh setup.");
         return 1;
     }
+
+    // "," = no hardware decoder. Must be set before the first video is opened.
+    if (!config.hwDecode) qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", ",");
 
     MediaFinder w;
     w.show();

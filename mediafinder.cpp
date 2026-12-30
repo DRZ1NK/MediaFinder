@@ -665,7 +665,7 @@ MediaFinder::MediaFinder() {
 }
 
 void MediaFinder::animatePageTransition(QWidget *widget, int durationMs) {
-    if (!widget) return;
+    if (!widget || !Config::instance().blur) return;
     auto *effect = new QGraphicsBlurEffect(widget);
     effect->setBlurHints(QGraphicsBlurEffect::PerformanceHint);
     widget->setGraphicsEffect(effect);

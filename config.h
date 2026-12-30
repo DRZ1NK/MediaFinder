@@ -54,6 +54,9 @@ public:
     QString blacklistText;
     bool blacklistEnabled = true;
 
+    bool hwDecode = true;    // video decoding on the GPU; read once at startup
+    bool blur = false;       // motion blur and blur transitions
+
     QJsonArray favorites;   // objects: url, preview, title, api
 
     // Encryption for offline favorite files. Both return empty on failure.
