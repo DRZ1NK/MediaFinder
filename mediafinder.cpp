@@ -49,6 +49,7 @@
 #include "mpris.h"
 #endif
 #include "config.h"
+#include "mediatab.h"
 #include "mediaviewer.h"
 #include "setupdialog.h"
 #include "style.h"
@@ -530,7 +531,7 @@ MediaFinder::MediaFinder() {
     });
     connect(mediaTabWidget, &QTabWidget::currentChanged, this, [this] {
         if (rootStack->currentWidget() == mediaTabWidget)
-            setActiveViewer(qobject_cast<MediaViewer *>(mediaTabWidget->currentWidget()));
+            setActiveViewer(currentViewer());
     });
 
     results->setContextMenuPolicy(Qt::CustomContextMenu);
@@ -689,6 +690,11 @@ void MediaFinder::updateTelemetry() {
     telemetryLabel->setText(QString("[ NET: %1 | ITEMS: %2 | %3 ]").arg(net, items, clock));
 }
 
+MediaViewer *MediaFinder::currentViewer() const {
+    auto *tab = static_cast<MediaTab *>(mediaTabWidget->currentWidget());
+    return tab ? tab->viewer() : nullptr;
+}
+
 void MediaFinder::setActiveViewer(MediaViewer *viewer) {
     activeViewer = viewer;
 #if defined(Q_OS_LINUX)
@@ -700,11 +706,14 @@ void MediaFinder::setActiveViewer(MediaViewer *viewer) {
 void MediaFinder::openViewer(const QUrl &url, const QString &title, const QString &previewUrl, int api, bool newTab) {
     suggestionList->hide();
 
-    auto *viewer = new MediaViewer(url, title, &nam, api, previewUrl, this);
-    connect(viewer, &MediaViewer::backRequested, this, &MediaFinder::closeViewer);
+    auto *viewer = new MediaTab([this, url, title, previewUrl, api](QWidget *parent) {
+        auto *v = new MediaViewer(url, title, &nam, api, previewUrl, parent);
+        connect(v, &MediaViewer::backRequested, this, &MediaFinder::closeViewer);
 #if defined(Q_OS_LINUX)
-    connect(viewer, &MediaViewer::playbackStarted, this, [this]() { mpris.notifyPlaying(); });
+        connect(v, &MediaViewer::playbackStarted, this, [this]() { mpris.notifyPlaying(); });
 #endif
+        return v;
+    });
     if (!newTab) {
         if (preview) {
             QWidget *old = preview;
@@ -732,7 +741,7 @@ void MediaFinder::showTabs() {
         rootStack->setCurrentWidget(mediaTabWidget);
         animatePageTransition(mediaTabWidget);
     }
-    setActiveViewer(qobject_cast<MediaViewer *>(mediaTabWidget->currentWidget()));
+    setActiveViewer(currentViewer());
 }
 
 // Back: the preview is closed, tabs opened on purpose stay.

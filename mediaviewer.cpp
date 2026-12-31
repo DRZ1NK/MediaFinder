@@ -176,6 +176,10 @@ MediaViewer::~MediaViewer() {
     if (!isFavorite(mediaUrl)) QFile::remove(favoritePath(mediaUrl));
 }
 
+bool MediaViewer::favoritePending() const {
+    return rawMediaData.isEmpty() && isFavorite(mediaUrl);
+}
+
 // Does nothing until the media has fully arrived; called again when it has.
 void MediaViewer::saveFavorite() {
     if (!isFavorite(mediaUrl)) return;
@@ -474,6 +478,11 @@ void MediaViewer::setupVideoPlayer(const QUrl &videoUrl, QNetworkAccessManager *
         connect(player, &QMediaPlayer::mediaStatusChanged, this,
                 [this, statusLbl](QMediaPlayer::MediaStatus st) {
                     if (st == QMediaPlayer::LoadedMedia || st == QMediaPlayer::BufferedMedia) {
+                        if (startMs > 0) {
+                            const qint64 ms = startMs;
+                            startMs = 0;
+                            player->setPosition(ms);
+                        }
                         if (!userPaused && player->playbackState() != QMediaPlayer::PlayingState)
                             player->play();
                         statusLbl->setText("Playing");

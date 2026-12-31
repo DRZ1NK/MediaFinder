@@ -85,6 +85,7 @@ private:
     void updateTabs();
     void showList();
     void setActiveViewer(MediaViewer *viewer);
+    MediaViewer *currentViewer() const;
     void openFavorites();
     void closeFavorites();
     void showListPage(QWidget *target, QListWidget *list, int scroll);

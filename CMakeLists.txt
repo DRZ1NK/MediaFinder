@@ -26,6 +26,7 @@ set(SOURCES
     passworddialog.h
     mediaviewer.cpp
     mediaviewer.h
+    mediatab.h
     mediastream.cpp
     mediastream.h
     devmenu.cpp

@@ -41,6 +41,9 @@ public:
     double volume() const;
     void setVolume(double v);
     qint64 positionMs() const;
+    bool pausedByUser() const { return userPaused; }
+    void resumeFrom(qint64 ms, bool paused) { startMs = ms; userPaused = paused; }
+    bool favoritePending() const;
 
 signals:
     void backRequested();
@@ -95,4 +98,5 @@ private:
     QVideoWidget *videoWidget = nullptr;
     QPushButton *playPauseBtn = nullptr;
     bool userPaused = false;
+    qint64 startMs = 0;   // seek here once loaded
 };
